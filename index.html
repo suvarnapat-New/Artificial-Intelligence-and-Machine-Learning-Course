@@ -1,0 +1,2974 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIML Academy — AI & Machine Learning Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --surface2: #f1efe8;
+  --border: rgba(0,0,0,0.1);
+  --border-strong: rgba(0,0,0,0.18);
+  --text: #1a1917;
+  --text-2: #4a4845;
+  --text-3: #7a7875;
+  --accent: #185fa5;
+  --accent-light: #e6f1fb;
+  --accent-mid: #378add;
+  --teal: #0f6e56;
+  --teal-light: #e1f5ee;
+  --coral: #993c1d;
+  --coral-light: #faece7;
+  --purple: #534ab7;
+  --purple-light: #eeedfe;
+  --amber: #854f0b;
+  --amber-light: #faeeda;
+  --green: #3b6d11;
+  --green-light: #eaf3de;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.05);
+  --shadow-lg: 0 4px 24px rgba(0,0,0,0.1);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --font-heading: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --nav-h: 64px;
+  --sidebar-w: 280px;
+  --transition: all 0.2s ease;
+}
+[data-theme="dark"] {
+  --bg: #121210;
+  --surface: #1e1d1b;
+  --surface2: #2a2926;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.15);
+  --text: #f0ede8;
+  --text-2: #b8b4ae;
+  --text-3: #7a7875;
+  --accent: #378add;
+  --accent-light: #042c53;
+  --accent-mid: #85b7eb;
+  --teal: #1d9e75;
+  --teal-light: #04342c;
+  --coral: #d85a30;
+  --coral-light: #4a1b0c;
+  --purple: #7f77dd;
+  --purple-light: #26215c;
+  --amber: #ef9f27;
+  --amber-light: #412402;
+  --green: #639922;
+  --green-light: #173404;
+  --shadow: 0 1px 3px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.2);
+  --shadow-lg: 0 4px 24px rgba(0,0,0,0.4);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);font-size:16px;line-height:1.6;transition:background 0.3s,color 0.3s;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:var(--font-heading);line-height:1.2}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--font-body);cursor:pointer;border:none;background:none}
+input{font-family:var(--font-body)}
+img{max-width:100%}
+ul{list-style:none}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:99px}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nav-h);background:var(--surface);border-bottom:1px solid var(--border);z-index:100;display:flex;align-items:center;padding:0 1.5rem;gap:1rem}
+.nav-logo{font-family:var(--font-heading);font-weight:800;font-size:1.25rem;color:var(--accent);letter-spacing:-0.02em;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.nav-logo-badge{background:var(--accent);color:#fff;font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;letter-spacing:0.05em}
+.nav-search{flex:1;max-width:400px;position:relative;margin:0 1rem}
+.nav-search input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:99px;padding:8px 16px 8px 40px;font-size:14px;color:var(--text);outline:none;transition:var(--transition)}
+.nav-search input:focus{border-color:var(--accent-mid);box-shadow:0 0 0 3px var(--accent-light)}
+.nav-search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-3);font-size:14px}
+.nav-search-results{position:absolute;top:calc(100% + 8px);left:0;right:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-lg);display:none;z-index:200;max-height:320px;overflow-y:auto}
+.nav-search-results.active{display:block}
+.search-result-item{padding:10px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:var(--transition)}
+.search-result-item:hover{background:var(--surface2)}
+.search-result-badge{font-size:10px;font-weight:600;padding:2px 7px;border-radius:99px;white-space:nowrap}
+.search-result-item span{font-size:13px;color:var(--text-2)}
+.nav-actions{margin-left:auto;display:flex;align-items:center;gap:8px}
+.btn-icon{width:36px;height:36px;border-radius:99px;display:flex;align-items:center;justify-content:center;background:var(--surface2);border:1px solid var(--border);color:var(--text-2);transition:var(--transition);font-size:15px}
+.btn-icon:hover{background:var(--border);color:var(--text)}
+.btn-login{padding:6px 16px;border-radius:99px;background:var(--accent);color:#fff;font-size:14px;font-weight:500;transition:var(--transition)}
+.btn-login:hover{opacity:0.9;transform:translateY(-1px)}
+.btn-signup{padding:6px 16px;border-radius:99px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-size:14px;font-weight:500;transition:var(--transition)}
+.btn-signup:hover{background:var(--border)}
+.menu-toggle{display:none;width:36px;height:36px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.menu-toggle span{width:18px;height:1.5px;background:var(--text);border-radius:99px;transition:var(--transition)}
+
+/* LAYOUT */
+.layout{display:flex;min-height:100vh;padding-top:var(--nav-h)}
+.sidebar{width:var(--sidebar-w);flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);height:calc(100vh - var(--nav-h));position:sticky;top:var(--nav-h);overflow-y:auto;padding:1.5rem 1rem}
+.main{flex:1;min-width:0}
+
+/* SIDEBAR */
+.sidebar-label{font-size:10px;font-weight:600;letter-spacing:0.1em;color:var(--text-3);text-transform:uppercase;padding:0 8px;margin-bottom:8px;margin-top:16px}
+.sidebar-label:first-child{margin-top:0}
+.sidebar-nav a{display:flex;align-items:center;gap:10px;padding:8px;border-radius:var(--radius-sm);color:var(--text-2);font-size:14px;font-weight:500;transition:var(--transition);cursor:pointer;border:none;background:none;width:100%;text-align:left}
+.sidebar-nav a:hover{background:var(--surface2);color:var(--text)}
+.sidebar-nav a.active{background:var(--accent-light);color:var(--accent)}
+.sidebar-icon{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.sidebar-unit{font-size:11px;color:var(--text-3);margin-left:auto;font-family:var(--font-mono)}
+
+/* PROGRESS BAR */
+.progress-widget{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:12px;margin-bottom:8px}
+.progress-widget-label{font-size:12px;color:var(--text-2);margin-bottom:6px;display:flex;justify-content:space-between}
+.progress-bar{height:6px;background:var(--border);border-radius:99px;overflow:hidden}
+.progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--teal));transition:width 0.8s ease}
+.xp-badge{font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--amber);background:var(--amber-light);padding:2px 8px;border-radius:99px}
+
+/* PAGE SECTIONS */
+.page{display:none;padding:2rem}
+.page.active{display:block}
+
+/* HERO */
+.hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:3rem;margin-bottom:2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:var(--accent-light);opacity:0.5}
+.hero::after{content:'';position:absolute;bottom:-40px;right:100px;width:200px;height:200px;border-radius:50%;background:var(--teal-light);opacity:0.4}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:var(--accent-light);color:var(--accent);font-size:12px;font-weight:600;padding:4px 12px;border-radius:99px;margin-bottom:1rem;border:1px solid var(--accent-mid)}
+.hero h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:1rem;position:relative;z-index:1}
+.hero h1 .accent{color:var(--accent)}
+.hero p{color:var(--text-2);font-size:1.05rem;max-width:560px;margin-bottom:1.5rem;position:relative;z-index:1}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.btn-primary{padding:10px 24px;border-radius:99px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;transition:var(--transition);display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer}
+.btn-primary:hover{opacity:0.9;transform:translateY(-2px);box-shadow:0 4px 16px rgba(24,95,165,0.3)}
+.btn-ghost{padding:10px 24px;border-radius:99px;background:transparent;border:1px solid var(--border-strong);color:var(--text);font-size:15px;font-weight:500;transition:var(--transition);display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.btn-ghost:hover{background:var(--surface2)}
+.hero-stats{display:flex;gap:2rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border);position:relative;z-index:1}
+.hero-stat-num{font-family:var(--font-heading);font-size:1.6rem;font-weight:700;color:var(--text)}
+.hero-stat-label{font-size:12px;color:var(--text-3)}
+
+/* GRID */
+.grid{display:grid;gap:1.5rem}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:var(--transition)}
+.card:hover{box-shadow:var(--shadow);border-color:var(--border-strong)}
+.card-sm{padding:1rem}
+.unit-card{cursor:pointer;position:relative;overflow:hidden}
+.unit-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.unit-card-1::before{background:linear-gradient(90deg,var(--accent),var(--accent-mid))}
+.unit-card-2::before{background:linear-gradient(90deg,var(--purple),#7f77dd)}
+.unit-card-3::before{background:linear-gradient(90deg,var(--teal),#1d9e75)}
+.unit-card-4::before{background:linear-gradient(90deg,var(--coral),#d85a30)}
+.unit-card-5::before{background:linear-gradient(90deg,var(--amber),#ef9f27)}
+.unit-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:1rem}
+.unit-card h3{font-size:1rem;font-weight:700;margin-bottom:4px}
+.unit-card p{font-size:13px;color:var(--text-2);line-height:1.5;margin-bottom:1rem}
+.unit-progress{display:flex;align-items:center;gap:8px}
+.unit-progress-bar{flex:1;height:4px;background:var(--border);border-radius:99px;overflow:hidden}
+.unit-progress-fill{height:100%;border-radius:99px;transition:width 0.8s ease}
+.unit-progress-pct{font-size:11px;color:var(--text-3);font-family:var(--font-mono)}
+.unit-meta{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px}
+.badge-blue{background:var(--accent-light);color:var(--accent)}
+.badge-purple{background:var(--purple-light);color:var(--purple)}
+.badge-teal{background:var(--teal-light);color:var(--teal)}
+.badge-coral{background:var(--coral-light);color:var(--coral)}
+.badge-amber{background:var(--amber-light);color:var(--amber)}
+.badge-green{background:var(--green-light);color:var(--green)}
+
+/* STAT CARDS */
+.stat-card{background:var(--surface2);border-radius:var(--radius-sm);padding:1rem;text-align:center}
+.stat-num{font-family:var(--font-heading);font-size:1.8rem;font-weight:700}
+.stat-label{font-size:12px;color:var(--text-3);margin-top:2px}
+
+/* UNIT DETAIL PAGE */
+.unit-header{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.unit-header-accent{position:absolute;top:0;left:0;right:0;height:6px}
+.unit-header h2{font-size:1.8rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:8px}
+.unit-header p{color:var(--text-2);max-width:600px}
+.unit-tabs{display:flex;gap:4px;background:var(--surface2);border-radius:99px;padding:4px;margin-bottom:1.5rem;overflow-x:auto;flex-wrap:nowrap}
+.unit-tab{padding:7px 18px;border-radius:99px;font-size:13px;font-weight:500;color:var(--text-2);transition:var(--transition);white-space:nowrap;cursor:pointer;border:none;background:none}
+.unit-tab.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* TOPIC CARD */
+.topic-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:1rem}
+.topic-header{padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;cursor:pointer;transition:var(--transition)}
+.topic-header:hover{background:var(--surface2)}
+.topic-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.topic-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.topic-chevron{color:var(--text-3);transition:transform 0.2s;font-size:12px}
+.topic-body{display:none;padding:1.25rem;border-top:1px solid var(--border);animation:fadeIn 0.2s ease}
+.topic-body.open{display:block}
+.topic-chevron.open{transform:rotate(180deg)}
+
+/* NOTES */
+.note-block{background:var(--surface2);border-radius:var(--radius-sm);padding:1rem 1.25rem;margin-bottom:1rem;font-size:14px;line-height:1.7;color:var(--text-2)}
+.note-block h4{font-family:var(--font-heading);color:var(--text);font-size:14px;font-weight:700;margin-bottom:8px}
+.formula-block{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;font-family:var(--font-mono);font-size:13px;color:var(--accent);margin:8px 0;overflow-x:auto}
+.key-point{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.key-point::before{content:'→';color:var(--accent);font-weight:700;flex-shrink:0;margin-top:1px}
+.key-point span{font-size:14px;color:var(--text-2)}
+.example-box{background:var(--teal-light);border:1px solid var(--teal);border-radius:var(--radius-sm);padding:1rem;margin:1rem 0}
+.example-box-label{font-size:11px;font-weight:700;color:var(--teal);letter-spacing:0.08em;margin-bottom:6px}
+.example-box p{font-size:13px;color:var(--text-2)}
+.case-study-box{background:var(--purple-light);border:1px solid var(--purple);border-radius:var(--radius-sm);padding:1rem;margin:1rem 0}
+.case-study-box-label{font-size:11px;font-weight:700;color:var(--purple);letter-spacing:0.08em;margin-bottom:6px}
+
+/* VIDEO */
+.video-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:1rem}
+.video-thumb{position:relative;padding-bottom:56.25%;background:var(--surface2);cursor:pointer}
+.video-thumb-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:linear-gradient(135deg,#0a1628 0%,#1a3a6e 100%)}
+.video-play{width:60px;height:60px;background:rgba(255,255,255,0.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;border:2px solid rgba(255,255,255,0.3);transition:var(--transition)}
+.video-thumb:hover .video-play{background:var(--accent);border-color:var(--accent);transform:scale(1.1)}
+.video-title{color:rgba(255,255,255,0.85);font-size:14px;font-weight:500;text-align:center;padding:0 1rem}
+.video-meta{color:rgba(255,255,255,0.5);font-size:11px}
+.video-info{padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
+.video-label{font-size:13px;font-weight:500}
+.video-dur{font-size:11px;color:var(--text-3);font-family:var(--font-mono)}
+
+/* QUIZ */
+.quiz-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1rem}
+.quiz-q{font-size:15px;font-weight:600;margin-bottom:1rem}
+.quiz-options{display:flex;flex-direction:column;gap:8px}
+.quiz-option{padding:10px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;font-size:14px;transition:var(--transition);display:flex;align-items:center;gap:10px;background:var(--surface)}
+.quiz-option:hover{border-color:var(--accent-mid);background:var(--accent-light)}
+.quiz-option.correct{border-color:var(--teal);background:var(--teal-light);color:var(--teal)}
+.quiz-option.wrong{border-color:var(--coral);background:var(--coral-light);color:var(--coral)}
+.quiz-option.selected{border-color:var(--accent);background:var(--accent-light)}
+.quiz-option-radio{width:16px;height:16px;border-radius:50%;border:2px solid var(--border-strong);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:var(--transition)}
+.quiz-option.selected .quiz-option-radio{border-color:var(--accent);background:var(--accent)}
+.quiz-option.correct .quiz-option-radio{border-color:var(--teal);background:var(--teal)}
+.quiz-option.wrong .quiz-option-radio{border-color:var(--coral);background:var(--coral)}
+.quiz-feedback{font-size:13px;padding:10px 14px;border-radius:var(--radius-sm);margin-top:8px;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.right{background:var(--teal-light);color:var(--teal)}
+.quiz-feedback.wrong{background:var(--coral-light);color:var(--coral)}
+.quiz-score{text-align:center;padding:2rem;background:var(--surface2);border-radius:var(--radius);display:none}
+.quiz-score-num{font-family:var(--font-heading);font-size:3rem;font-weight:800;color:var(--accent)}
+
+/* RESOURCES */
+.resource-item{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface2);border-radius:var(--radius-sm);margin-bottom:8px;transition:var(--transition);cursor:pointer}
+.resource-item:hover{background:var(--border)}
+.resource-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.resource-name{font-size:14px;font-weight:500;flex:1}
+.resource-size{font-size:11px;color:var(--text-3);font-family:var(--font-mono)}
+
+/* CASE STUDY */
+.case-study-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:1rem}
+.case-study-header{padding:1.25rem;background:var(--purple-light);border-bottom:1px solid var(--border)}
+.case-study-header h4{font-family:var(--font-heading);font-size:1rem;font-weight:700;color:var(--purple)}
+.case-study-header .cs-meta{font-size:12px;color:var(--text-3);margin-top:4px}
+.case-study-body{padding:1.25rem;font-size:14px;color:var(--text-2);line-height:1.7}
+.cs-outcome{background:var(--teal-light);border-radius:var(--radius-sm);padding:10px 14px;margin-top:12px}
+.cs-outcome-label{font-size:11px;font-weight:700;color:var(--teal);letter-spacing:0.08em;margin-bottom:4px}
+.cs-outcome p{font-size:13px;color:var(--text-2)}
+
+/* FORUM */
+.forum-post{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1rem;display:flex;gap:12px}
+.forum-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;color:#fff}
+.forum-post-content{flex:1;min-width:0}
+.forum-post-meta{font-size:12px;color:var(--text-3);margin-bottom:6px}
+.forum-post-meta strong{color:var(--text);font-weight:600}
+.forum-post-text{font-size:14px;color:var(--text-2);line-height:1.6;margin-bottom:8px}
+.forum-post-actions{display:flex;gap:12px}
+.forum-action{font-size:12px;color:var(--text-3);display:flex;align-items:center;gap:4px;cursor:pointer;transition:var(--transition)}
+.forum-action:hover{color:var(--accent)}
+.forum-input-row{display:flex;gap:8px;margin-top:1rem}
+.forum-input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:99px;padding:8px 16px;font-size:14px;color:var(--text);outline:none;transition:var(--transition)}
+.forum-input:focus{border-color:var(--accent-mid)}
+.forum-submit{padding:8px 18px;border-radius:99px;background:var(--accent);color:#fff;font-size:14px;font-weight:500;transition:var(--transition)}
+.forum-submit:hover{opacity:0.9}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:999;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.active{display:flex}
+.modal{background:var(--surface);border-radius:var(--radius-lg);padding:2rem;width:90%;max-width:420px;position:relative;animation:slideUp 0.3s ease}
+.modal h3{font-family:var(--font-heading);font-size:1.4rem;font-weight:700;margin-bottom:4px}
+.modal p{font-size:14px;color:var(--text-2);margin-bottom:1.5rem}
+.modal-close{position:absolute;top:1rem;right:1rem;width:28px;height:28px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--text-3)}
+.modal-close:hover{background:var(--border)}
+.modal-tabs{display:flex;gap:0;background:var(--surface2);border-radius:8px;padding:3px;margin-bottom:1.5rem}
+.modal-tab{flex:1;padding:6px;border-radius:6px;font-size:14px;font-weight:500;text-align:center;cursor:pointer;color:var(--text-2);transition:var(--transition)}
+.modal-tab.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.form-group{margin-bottom:1rem}
+.form-label{font-size:13px;font-weight:500;color:var(--text-2);display:block;margin-bottom:6px}
+.form-input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 14px;font-size:14px;color:var(--text);outline:none;transition:var(--transition)}
+.form-input:focus{border-color:var(--accent-mid);box-shadow:0 0 0 3px var(--accent-light)}
+.form-divider{text-align:center;font-size:12px;color:var(--text-3);margin:1rem 0;position:relative}
+.form-divider::before{content:'';position:absolute;left:0;top:50%;height:1px;width:42%;background:var(--border)}
+.form-divider::after{content:'';position:absolute;right:0;top:50%;height:1px;width:42%;background:var(--border)}
+.btn-full{width:100%;padding:10px;border-radius:var(--radius-sm);font-size:15px;font-weight:600;cursor:pointer;transition:var(--transition)}
+.btn-full.primary{background:var(--accent);color:#fff;border:none}
+.btn-full.primary:hover{opacity:0.9}
+.user-display{display:flex;align-items:center;gap:8px;padding:4px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:99px;font-size:14px;font-weight:500;cursor:pointer;transition:var(--transition)}
+.user-avatar{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;background:var(--accent)}
+.user-display{display:none}
+
+/* ALERTS */
+.notification{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;box-shadow:var(--shadow-lg);z-index:1000;display:flex;align-items:center;gap:10px;font-size:14px;transform:translateY(20px);opacity:0;transition:all 0.3s ease;max-width:300px}
+.notification.show{transform:translateY(0);opacity:1}
+.notification-icon{font-size:18px}
+
+/* FINAL PROJECT */
+.project-step{display:flex;gap:12px;margin-bottom:1rem}
+.project-step-num{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--font-heading);font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.project-step-content h4{font-size:15px;font-weight:600;margin-bottom:4px}
+.project-step-content p{font-size:13px;color:var(--text-2)}
+.milestone{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:8px 12px;margin-bottom:8px}
+.milestone-label{font-size:11px;font-weight:700;color:var(--accent);letter-spacing:0.06em;margin-bottom:2px}
+.milestone p{font-size:13px;color:var(--text-2)}
+
+/* ANIMATIONS */
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeIn 0.4s ease}
+
+/* SECTION HEADING */
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.section-heading h3{font-family:var(--font-heading);font-size:1rem;font-weight:700}
+.section-link{font-size:13px;color:var(--accent);cursor:pointer}
+
+/* PROGRESS SECTION */
+.recent-activity .activity-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.recent-activity .activity-item:last-child{border-bottom:none}
+.activity-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.activity-text{font-size:13px;color:var(--text-2);flex:1}
+.activity-time{font-size:11px;color:var(--text-3);font-family:var(--font-mono)}
+
+/* NEURAL NET VIZ */
+.nn-viz{display:flex;align-items:center;justify-content:center;gap:20px;padding:1.5rem;background:var(--surface2);border-radius:var(--radius);overflow-x:auto}
+.nn-layer{display:flex;flex-direction:column;align-items:center;gap:8px}
+.nn-layer-label{font-size:10px;font-weight:700;color:var(--text-3);letter-spacing:0.08em;margin-bottom:6px}
+.nn-node{width:36px;height:36px;border-radius:50%;background:var(--surface);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--text-3);transition:var(--transition)}
+.nn-node.input{border-color:var(--accent);background:var(--accent-light)}
+.nn-node.hidden{border-color:var(--purple);background:var(--purple-light)}
+.nn-node.output{border-color:var(--teal);background:var(--teal-light)}
+.nn-arrow{color:var(--text-3);font-size:18px;align-self:center}
+
+/* ALGO VIZ */
+.algo-row{display:flex;gap:6px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.algo-box{min-width:36px;padding:6px;border-radius:4px;text-align:center;font-size:12px;font-family:var(--font-mono);font-weight:500;background:var(--surface2);border:1px solid var(--border);transition:var(--transition)}
+.algo-box.highlight{background:var(--accent-light);border-color:var(--accent);color:var(--accent)}
+.algo-box.sorted{background:var(--teal-light);border-color:var(--teal);color:var(--teal)}
+.algo-box.comparing{background:var(--amber-light);border-color:var(--amber);color:var(--amber)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .sidebar{display:none;position:fixed;top:var(--nav-h);left:0;bottom:0;z-index:90;width:260px;transform:translateX(-100%);transition:transform 0.3s ease}
+  .sidebar.open{display:block;transform:translateX(0)}
+  .main{width:100%}
+  .menu-toggle{display:flex}
+  .nav-search{max-width:200px}
+  .hero{padding:2rem 1.5rem}
+  .page{padding:1.25rem}
+}
+@media(max-width:600px){
+  .hero-stats{flex-wrap:wrap;gap:1rem}
+  .hero-actions{flex-direction:column}
+  .btn-primary,.btn-ghost{width:100%;justify-content:center}
+  .unit-tabs{gap:2px}
+  .unit-tab{padding:6px 12px;font-size:12px}
+  .nav-search{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <button class="menu-toggle" onclick="toggleSidebar()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-logo">
+    <span>AIML</span>
+    <span class="nav-logo-badge">ACADEMY</span>
+  </div>
+  <div class="nav-search">
+    <span class="nav-search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search topics…" oninput="handleSearch(this.value)" onfocus="showSearchResults()" onblur="setTimeout(hideSearchResults,200)">
+    <div class="nav-search-results" id="searchResults"></div>
+  </div>
+  <div class="nav-actions">
+    <button class="btn-icon" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</button>
+    <div class="user-display" id="userDisplay">
+      <div class="user-avatar" id="userAvatarNav">?</div>
+      <span id="userNameNav">User</span>
+    </div>
+    <button class="btn-signup" onclick="openModal('login')" id="loginBtn">Log in</button>
+    <button class="btn-login" onclick="openModal('signup')" id="signupBtn">Sign up</button>
+  </div>
+</nav>
+
+<!-- LAYOUT -->
+<div class="layout">
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="progress-widget">
+    <div class="progress-bar">
+      <div class="progress-fill" id="overallProgress" style="width:18%"></div>
+    </div>
+    <div class="progress-widget-label" style="margin-top:6px">
+      <span id="progressLabel">18% Complete</span>
+      <span class="xp-badge" id="xpBadge">240 XP</span>
+    </div>
+  </div>
+  <div class="sidebar-label">Navigate</div>
+  <nav class="sidebar-nav">
+    <a onclick="showPage('home')" class="active" id="nav-home">
+      <div class="sidebar-icon" style="background:var(--accent-light)">🏠</div>
+      Dashboard
+    </a>
+    <a onclick="showPage('unit1')" id="nav-unit1">
+      <div class="sidebar-icon" style="background:var(--accent-light)">🤖</div>
+      Intro to AI & ML
+      <span class="sidebar-unit">U1</span>
+    </a>
+    <a onclick="showPage('unit2')" id="nav-unit2">
+      <div class="sidebar-icon" style="background:var(--purple-light)">📐</div>
+      Math for AI/ML
+      <span class="sidebar-unit">U2</span>
+    </a>
+    <a onclick="showPage('unit3')" id="nav-unit3">
+      <div class="sidebar-icon" style="background:var(--teal-light)">📊</div>
+      Data Handling
+      <span class="sidebar-unit">U3</span>
+    </a>
+    <a onclick="showPage('unit4')" id="nav-unit4">
+      <div class="sidebar-icon" style="background:var(--coral-light)">⚙️</div>
+      ML Algorithms
+      <span class="sidebar-unit">U4</span>
+    </a>
+    <a onclick="showPage('unit5')" id="nav-unit5">
+      <div class="sidebar-icon" style="background:var(--amber-light)">🧠</div>
+      Deep Learning
+      <span class="sidebar-unit">U5</span>
+    </a>
+    <a onclick="showPage('project')" id="nav-project">
+      <div class="sidebar-icon" style="background:var(--green-light)">🚀</div>
+      Final Project
+    </a>
+    <a onclick="showPage('forum')" id="nav-forum">
+      <div class="sidebar-icon" style="background:var(--surface2)">💬</div>
+      Discussion Forum
+    </a>
+  </nav>
+  <div class="sidebar-label">Tools &amp; More</div>
+  <nav class="sidebar-nav">
+    <a onclick="showPage('playground')" id="nav-playground">
+      <div class="sidebar-icon" style="background:var(--teal-light)">💻</div>
+      Code Playground
+    </a>
+    <a onclick="showPage('glossary')" id="nav-glossary">
+      <div class="sidebar-icon" style="background:var(--purple-light)">📖</div>
+      AI/ML Glossary
+    </a>
+    <a onclick="showPage('roadmap')" id="nav-roadmap">
+      <div class="sidebar-icon" style="background:var(--accent-light)">🗺️</div>
+      Learning Roadmap
+    </a>
+    <a onclick="showPage('leaderboard')" id="nav-leaderboard">
+      <div class="sidebar-icon" style="background:var(--amber-light)">🏆</div>
+      Leaderboard
+    </a>
+    <a onclick="showPage('certificate')" id="nav-certificate">
+      <div class="sidebar-icon" style="background:var(--green-light)">🎓</div>
+      My Certificate
+    </a>
+  </nav>
+  <div class="sidebar-label">Progress</div>
+  <div style="padding:0 4px">
+    <div style="margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);margin-bottom:4px">
+        <span>Unit 1</span><span style="font-family:var(--font-mono)">60%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:60%;background:var(--accent)"></div></div>
+    </div>
+    <div style="margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);margin-bottom:4px">
+        <span>Unit 2</span><span style="font-family:var(--font-mono)">30%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:30%;background:var(--purple)"></div></div>
+    </div>
+    <div style="margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);margin-bottom:4px">
+        <span>Unit 3</span><span style="font-family:var(--font-mono)">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%;background:var(--teal)"></div></div>
+    </div>
+    <div style="margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);margin-bottom:4px">
+        <span>Unit 4</span><span style="font-family:var(--font-mono)">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%;background:var(--coral)"></div></div>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);margin-bottom:4px">
+        <span>Unit 5</span><span style="font-family:var(--font-mono)">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%;background:var(--amber)"></div></div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- HOME PAGE -->
+<div class="page active fade-in" id="page-home">
+  <div class="hero">
+    <div class="hero-tag">🎓 Beginner → Intermediate · 5 Units · 40+ Topics</div>
+    <h1>Master <span class="accent">Artificial Intelligence</span><br>& Machine Learning</h1>
+    <p>A comprehensive, structured course covering everything from AI fundamentals to deep learning. Learn by doing with real-world examples and hands-on projects.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showPage('unit1')">▶ Continue Learning</button>
+      <button class="btn-ghost" onclick="showPage('project')">🚀 View Final Project</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">5</div><div class="hero-stat-label">Units</div></div>
+      <div><div class="hero-stat-num">40+</div><div class="hero-stat-label">Topics</div></div>
+      <div><div class="hero-stat-num">25+</div><div class="hero-stat-label">Video Lectures</div></div>
+      <div><div class="hero-stat-num">5</div><div class="hero-stat-label">Case Studies</div></div>
+    </div>
+  </div>
+
+  <div class="grid grid-4" style="margin-bottom:2rem">
+    <div class="stat-card"><div class="stat-num" style="color:var(--accent)">240</div><div class="stat-label">XP Earned</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--teal)">8</div><div class="stat-label">Topics Done</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--purple)">3</div><div class="stat-label">Quizzes Passed</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--amber)">5</div><div class="stat-label">Day Streak 🔥</div></div>
+  </div>
+
+  <div class="section-heading"><h3>📚 Course Units</h3><span class="section-link" onclick="showPage('unit1')">Start learning →</span></div>
+  <div class="grid grid-2" style="margin-bottom:2rem">
+    <div class="card unit-card unit-card-1" onclick="showPage('unit1')">
+      <div class="unit-icon" style="background:var(--accent-light)">🤖</div>
+      <div class="unit-meta"><span class="badge badge-blue">Unit 1</span><span class="badge" style="background:var(--teal-light);color:var(--teal)">In Progress</span></div>
+      <h3>Introduction to AI & ML</h3>
+      <p>Learn what AI & ML are, explore types of AI, real-world applications, and healthcare case studies.</p>
+      <div class="unit-progress">
+        <div class="unit-progress-bar"><div class="unit-progress-fill" style="width:60%;background:var(--accent)"></div></div>
+        <span class="unit-progress-pct">60%</span>
+      </div>
+    </div>
+    <div class="card unit-card unit-card-2" onclick="showPage('unit2')">
+      <div class="unit-icon" style="background:var(--purple-light)">📐</div>
+      <div class="unit-meta"><span class="badge badge-purple">Unit 2</span><span class="badge" style="background:var(--amber-light);color:var(--amber)">Started</span></div>
+      <h3>Mathematics for AI/ML</h3>
+      <p>Linear algebra, probability & statistics, and calculus — the mathematical foundation of AI.</p>
+      <div class="unit-progress">
+        <div class="unit-progress-bar"><div class="unit-progress-fill" style="width:30%;background:var(--purple)"></div></div>
+        <span class="unit-progress-pct">30%</span>
+      </div>
+    </div>
+    <div class="card unit-card unit-card-3" onclick="showPage('unit3')">
+      <div class="unit-icon" style="background:var(--teal-light)">📊</div>
+      <div class="unit-meta"><span class="badge badge-teal">Unit 3</span><span class="badge" style="background:var(--surface2);color:var(--text-3)">Not Started</span></div>
+      <h3>Data Handling & Preprocessing</h3>
+      <p>Collect, clean, and visualize data. Master feature engineering and real ML pipelines.</p>
+      <div class="unit-progress">
+        <div class="unit-progress-bar"><div class="unit-progress-fill" style="width:0%;background:var(--teal)"></div></div>
+        <span class="unit-progress-pct">0%</span>
+      </div>
+    </div>
+    <div class="card unit-card unit-card-4" onclick="showPage('unit4')">
+      <div class="unit-icon" style="background:var(--coral-light)">⚙️</div>
+      <div class="unit-meta"><span class="badge badge-coral">Unit 4</span><span class="badge" style="background:var(--surface2);color:var(--text-3)">Not Started</span></div>
+      <h3>Machine Learning Algorithms</h3>
+      <p>Supervised, unsupervised learning, regression, classification, clustering, model evaluation.</p>
+      <div class="unit-progress">
+        <div class="unit-progress-bar"><div class="unit-progress-fill" style="width:0%;background:var(--coral)"></div></div>
+        <span class="unit-progress-pct">0%</span>
+      </div>
+    </div>
+    <div class="card unit-card unit-card-5" onclick="showPage('unit5')">
+      <div class="unit-icon" style="background:var(--amber-light)">🧠</div>
+      <div class="unit-meta"><span class="badge badge-amber">Unit 5</span><span class="badge" style="background:var(--surface2);color:var(--text-3)">Not Started</span></div>
+      <h3>Deep Learning & AI Applications</h3>
+      <p>Neural networks, deep learning, AI frameworks, self-driving cars, NLP and image recognition.</p>
+      <div class="unit-progress">
+        <div class="unit-progress-bar"><div class="unit-progress-fill" style="width:0%;background:var(--amber)"></div></div>
+        <span class="unit-progress-pct">0%</span>
+      </div>
+    </div>
+    <div class="card unit-card" style="background:var(--green-light);border-color:var(--green);cursor:pointer" onclick="showPage('project')">
+      <div class="unit-icon" style="background:#fff;border:1px solid var(--green)">🚀</div>
+      <div class="unit-meta"><span class="badge badge-green">Capstone</span></div>
+      <h3>Final Integration Project</h3>
+      <p>Build a complete AI/ML solution integrating all 5 units into a real-world application.</p>
+      <div class="unit-progress">
+        <div class="unit-progress-bar"><div class="unit-progress-fill" style="width:0%;background:var(--green)"></div></div>
+        <span class="unit-progress-pct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <div class="section-heading"><h3>🕐 Recent Activity</h3></div>
+      <div class="recent-activity">
+        <div class="activity-item"><div class="activity-dot" style="background:var(--teal)"></div><div class="activity-text">Completed <strong>Types of AI</strong> in Unit 1</div><div class="activity-time">2h ago</div></div>
+        <div class="activity-item"><div class="activity-dot" style="background:var(--accent)"></div><div class="activity-text">Watched <strong>Intro to Linear Algebra</strong> video</div><div class="activity-time">1d ago</div></div>
+        <div class="activity-item"><div class="activity-dot" style="background:var(--purple)"></div><div class="activity-text">Scored 80% on <strong>Unit 1 Quiz</strong></div><div class="activity-time">2d ago</div></div>
+        <div class="activity-item"><div class="activity-dot" style="background:var(--amber)"></div><div class="activity-text">Downloaded <strong>AI Basics PDF</strong></div><div class="activity-time">3d ago</div></div>
+        <div class="activity-item"><div class="activity-dot" style="background:var(--coral)"></div><div class="activity-text">Posted in <strong>Discussion Forum</strong></div><div class="activity-time">4d ago</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-heading"><h3>💡 Today's Quick Tip</h3></div>
+      <div style="background:var(--accent-light);border-radius:var(--radius-sm);padding:1rem;margin-bottom:1rem">
+        <div style="font-size:12px;font-weight:700;color:var(--accent);letter-spacing:0.06em;margin-bottom:6px">AI CONCEPT OF THE DAY</div>
+        <div style="font-size:15px;font-weight:600;margin-bottom:6px">Gradient Descent</div>
+        <p style="font-size:13px;color:var(--text-2)">An optimization algorithm that iteratively adjusts model parameters in the direction that reduces prediction error — the core mechanism behind most ML training.</p>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;font-size:14px" onclick="showPage('unit2')">📖 Learn More in Unit 2</button>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 1 PAGE -->
+<div class="page fade-in" id="page-unit1">
+  <div class="unit-header">
+    <div class="unit-header-accent" style="background:linear-gradient(90deg,var(--accent),var(--accent-mid))"></div>
+    <div class="unit-meta" style="margin-bottom:12px">
+      <span class="badge badge-blue">Unit 1</span>
+      <span class="badge" style="background:var(--teal-light);color:var(--teal)">3 Topics</span>
+      <span class="badge" style="background:var(--surface2);color:var(--text-3)">~3 hours</span>
+    </div>
+    <h2>🤖 Introduction to AI & ML</h2>
+    <p>Explore the foundations of Artificial Intelligence and Machine Learning. Understand how they work, their types, and how they're transforming industries worldwide.</p>
+  </div>
+
+  <div class="unit-tabs">
+    <button class="unit-tab active" onclick="switchTab('u1','notes')">📖 Notes</button>
+    <button class="unit-tab" onclick="switchTab('u1','videos')">▶ Videos</button>
+    <button class="unit-tab" onclick="switchTab('u1','examples')">💡 Examples</button>
+    <button class="unit-tab" onclick="switchTab('u1','casestudy')">🔬 Case Study</button>
+    <button class="unit-tab" onclick="switchTab('u1','quiz')">✏️ Quiz</button>
+    <button class="unit-tab" onclick="switchTab('u1','resources')">📥 Resources</button>
+  </div>
+
+  <!-- NOTES TAB -->
+  <div class="tab-content active" id="u1-notes">
+    <div class="topic-card">
+      <div class="topic-header" onclick="toggleTopic('t1')">
+        <div class="topic-title"><div class="topic-icon" style="background:var(--accent-light)">🤔</div>What is AI and ML?</div>
+        <span class="topic-chevron open" id="chevron-t1">▼</span>
+      </div>
+      <div class="topic-body open" id="body-t1">
+        <div class="note-block">
+          <h4>Artificial Intelligence (AI)</h4>
+          AI is the simulation of human intelligence processes by computer systems. It involves creating machines that can perform tasks that typically require human intelligence — such as understanding language, recognizing patterns, making decisions, and solving problems.
+        </div>
+        <div class="note-block">
+          <h4>Machine Learning (ML)</h4>
+          ML is a subset of AI where systems <strong>learn from data</strong> without being explicitly programmed. The system improves its performance on a task through experience.
+          <div class="formula-block">AI ⊃ Machine Learning ⊃ Deep Learning ⊃ Neural Networks</div>
+          <div class="key-point"><span>AI is the broad concept of machines simulating intelligence</span></div>
+          <div class="key-point"><span>ML is AI that learns patterns from data automatically</span></div>
+          <div class="key-point"><span>Deep Learning uses layered neural networks for complex patterns</span></div>
+        </div>
+        <div class="example-box">
+          <div class="example-box-label">REAL-WORLD EXAMPLE</div>
+          <p>When Netflix recommends a movie, that's ML in action — it learned your preferences from your viewing history and ratings.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-header" onclick="toggleTopic('t2')">
+        <div class="topic-title"><div class="topic-icon" style="background:var(--purple-light)">🏷️</div>Types of AI</div>
+        <span class="topic-chevron" id="chevron-t2">▼</span>
+      </div>
+      <div class="topic-body" id="body-t2">
+        <div class="note-block">
+          <h4>Narrow AI (Weak AI)</h4>
+          Designed to perform a <strong>specific task</strong>. This is the only form of AI that currently exists.
+          <div class="key-point"><span>Examples: Siri, Alexa, spam filters, image recognition, chess engines</span></div>
+          <div class="key-point"><span>Cannot transfer knowledge from one domain to another</span></div>
+        </div>
+        <div class="note-block">
+          <h4>General AI (Strong AI / AGI)</h4>
+          Hypothetical AI that can understand, learn, and apply intelligence <strong>across any domain</strong> — just like a human.
+          <div class="key-point"><span>Does not yet exist; active area of research</span></div>
+          <div class="key-point"><span>Would be able to reason, plan, communicate, and generalize</span></div>
+        </div>
+        <div class="note-block">
+          <h4>Super AI (ASI)</h4>
+          Hypothetical AI that surpasses human intelligence in <strong>every aspect</strong> — creativity, problem-solving, emotional intelligence.
+          <div class="key-point"><span>Purely theoretical and speculative at this point</span></div>
+          <div class="key-point"><span>Subject of major ethical debate in AI safety research</span></div>
+        </div>
+        <div class="example-box">
+          <div class="example-box-label">ANALOGY</div>
+          <p>Narrow AI is like a calculator — brilliant at math, useless at poetry. General AI would be like a human who excels at both.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic-card">
+      <div class="topic-header" onclick="toggleTopic('t3')">
+        <div class="topic-title"><div class="topic-icon" style="background:var(--teal-light)">🌍</div>Applications of AI in the Real World</div>
+        <span class="topic-chevron" id="chevron-t3">▼</span>
+      </div>
+      <div class="topic-body" id="body-t3">
+        <div class="grid grid-2" style="margin-bottom:1rem">
+          <div class="note-block"><h4>🏥 Healthcare</h4>Disease diagnosis (cancer detection), drug discovery, patient monitoring, medical imaging analysis.</div>
+          <div class="note-block"><h4>🛍️ E-Commerce</h4>Product recommendations, dynamic pricing, fraud detection, customer service chatbots, inventory prediction.</div>
+          <div class="note-block"><h4>🚗 Transportation</h4>Self-driving vehicles (Tesla, Waymo), route optimization (Google Maps), traffic prediction, ride-sharing algorithms.</div>
+          <div class="note-block"><h4>🎬 Entertainment</h4>Content recommendations (Netflix, Spotify), AI-generated music, deepfake detection, game AI opponents.</div>
+        </div>
+        <div class="example-box">
+          <div class="example-box-label">LEARN BY EXAMPLE — Recommendation Systems</div>
+          <p><strong>How Netflix recommends movies:</strong> It uses Collaborative Filtering — if User A and User B have similar viewing patterns, the system recommends what User B watched to User A. Combined with content-based filtering (genre, actors, director), it creates personalized suggestions for over 220 million subscribers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEOS TAB -->
+  <div class="tab-content" id="u1-videos">
+    <div class="grid grid-2">
+      <div class="video-card">
+        <div class="video-thumb" onclick="playVideo('What is AI? A Beginner's Guide','15:32')">
+          <div class="video-thumb-inner">
+            <div class="video-play">▶</div>
+            <div class="video-title">What is Artificial Intelligence?</div>
+            <div class="video-meta">Unit 1 · Lecture 1</div>
+          </div>
+        </div>
+        <div class="video-info"><span class="video-label">Intro to AI — Core Concepts</span><span class="video-dur">15:32</span></div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb" onclick="playVideo('Types of AI Explained','12:18')">
+          <div class="video-thumb-inner" style="background:linear-gradient(135deg,#1a0a2e,#4a1a7e)">
+            <div class="video-play">▶</div>
+            <div class="video-title">Types of AI: Narrow, General & Super</div>
+            <div class="video-meta">Unit 1 · Lecture 2</div>
+          </div>
+        </div>
+        <div class="video-info"><span class="video-label">AI Classification & Types</span><span class="video-dur">12:18</span></div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb" onclick="playVideo('AI in the Real World','18:45')">
+          <div class="video-thumb-inner" style="background:linear-gradient(135deg,#0a2818,#0f5e3a)">
+            <div class="video-play">▶</div>
+            <div class="video-title">AI Applications in Healthcare & Commerce</div>
+            <div class="video-meta">Unit 1 · Lecture 3</div>
+          </div>
+        </div>
+        <div class="video-info"><span class="video-label">Real-World AI Applications</span><span class="video-dur">18:45</span></div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb" onclick="playVideo('How Recommendation Systems Work','20:10')">
+          <div class="video-thumb-inner" style="background:linear-gradient(135deg,#2a1000,#8a3e00)">
+            <div class="video-play">▶</div>
+            <div class="video-title">How Recommendation Engines Work</div>
+            <div class="video-meta">Unit 1 · Bonus</div>
+          </div>
+        </div>
+        <div class="video-info"><span class="video-label">Deep Dive: Netflix & Spotify AI</span><span class="video-dur">20:10</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAMPLES TAB -->
+  <div class="tab-content" id="u1-examples">
+    <div class="section-heading"><h3>💡 Learn by Example</h3></div>
+    <div class="card" style="margin-bottom:1rem">
+      <h4 style="font-size:1rem;margin-bottom:8px">🤖 Chatbot Architecture</h4>
+      <p style="font-size:14px;color:var(--text-2);margin-bottom:1rem">How a customer service chatbot like the ones on Amazon/Flipkart works:</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:10px;background:var(--surface2);padding:10px;border-radius:8px">
+          <span style="background:var(--accent);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">1</span>
+          <span style="font-size:13px;color:var(--text-2)"><strong>Input:</strong> User types "Where is my order?"</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;background:var(--surface2);padding:10px;border-radius:8px">
+          <span style="background:var(--purple);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">2</span>
+          <span style="font-size:13px;color:var(--text-2)"><strong>NLP Processing:</strong> Extracts intent = "order_status" and entity = "order"</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;background:var(--surface2);padding:10px;border-radius:8px">
+          <span style="background:var(--teal);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">3</span>
+          <span style="font-size:13px;color:var(--text-2)"><strong>Action:</strong> Queries database → retrieves order #45821</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;background:var(--surface2);padding:10px;border-radius:8px">
+          <span style="background:var(--coral);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0">4</span>
+          <span style="font-size:13px;color:var(--text-2)"><strong>Response:</strong> "Your order #45821 is out for delivery. ETA: 2 hours."</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h4 style="font-size:1rem;margin-bottom:8px">📧 Spam Detection Example</h4>
+      <p style="font-size:14px;color:var(--text-2);margin-bottom:1rem">How Gmail's spam filter uses ML to classify emails:</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap">
+        <div style="flex:1;min-width:180px;background:var(--coral-light);border:1px solid var(--coral);border-radius:8px;padding:12px">
+          <div style="font-size:11px;font-weight:700;color:var(--coral);margin-bottom:6px">SPAM FEATURES</div>
+          <div class="key-point"><span style="font-size:13px">"Click here to win!"</span></div>
+          <div class="key-point"><span style="font-size:13px">Unknown sender domain</span></div>
+          <div class="key-point"><span style="font-size:13px">Excessive exclamation marks</span></div>
+        </div>
+        <div style="flex:1;min-width:180px;background:var(--teal-light);border:1px solid var(--teal);border-radius:8px;padding:12px">
+          <div style="font-size:11px;font-weight:700;color:var(--teal);margin-bottom:6px">LEGIT FEATURES</div>
+          <div class="key-point"><span style="font-size:13px">Known sender address</span></div>
+          <div class="key-point"><span style="font-size:13px">Professional formatting</span></div>
+          <div class="key-point"><span style="font-size:13px">Prior conversation history</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE STUDY TAB -->
+  <div class="tab-content" id="u1-casestudy">
+    <div class="case-study-card">
+      <div class="case-study-header">
+        <h4>🏥 Case Study: AI in Healthcare — Early Cancer Detection</h4>
+        <div class="cs-meta">Google DeepMind · NHS Partnership · 2020–2024</div>
+      </div>
+      <div class="case-study-body">
+        <p><strong>Background:</strong> Breast cancer is one of the most common cancers worldwide. Traditional screening relies on radiologists examining mammograms, which is time-consuming and prone to human error.</p>
+        <br>
+        <p><strong>The AI Solution:</strong> Google DeepMind developed an AI system trained on over 28,000 mammograms from women in the UK and USA. The system learned to identify patterns in breast tissue that indicate cancerous growths.</p>
+        <br>
+        <p><strong>How it works:</strong></p>
+        <div class="key-point"><span>AI analyzes mammogram images using convolutional neural networks</span></div>
+        <div class="key-point"><span>Flags regions of concern with probability scores</span></div>
+        <div class="key-point"><span>Assists radiologists in prioritizing high-risk cases</span></div>
+        <div class="key-point"><span>Continuous learning from new diagnosed cases</span></div>
+        <div class="cs-outcome">
+          <div class="cs-outcome-label">RESULTS & OUTCOME</div>
+          <p>The AI reduced false positives by 5.7% and false negatives by 9.4% compared to standard care. It detected cancers that two radiologists had missed, demonstrating AI's potential to save lives.</p>
+        </div>
+        <br>
+        <p style="font-size:13px;color:var(--text-3)"><strong>Key Lesson:</strong> AI doesn't replace doctors — it empowers them with faster, more accurate data analysis, enabling earlier interventions.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUIZ TAB -->
+  <div class="tab-content" id="u1-quiz">
+    <h3 style="font-family:var(--font-heading);font-size:1.1rem;margin-bottom:1rem">✏️ Unit 1 Self-Assessment Quiz</h3>
+    <div id="quiz-u1-container">
+      <div class="quiz-card" id="qq1">
+        <div class="quiz-q">1. Which of the following is an example of Narrow AI?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="answerQuiz('qq1',this,true)"><div class="quiz-option-radio"></div>Google's image recognition system</div>
+          <div class="quiz-option" onclick="answerQuiz('qq1',this,false)"><div class="quiz-option-radio"></div>A robot that thinks like a human</div>
+          <div class="quiz-option" onclick="answerQuiz('qq1',this,false)"><div class="quiz-option-radio"></div>An AI that surpasses human intelligence</div>
+          <div class="quiz-option" onclick="answerQuiz('qq1',this,false)"><div class="quiz-option-radio"></div>Artificial General Intelligence</div>
+        </div>
+        <div class="quiz-feedback right" id="fb-qq1">✓ Correct! Google's image recognition is a Narrow AI — specialized for one task.</div>
+      </div>
+      <div class="quiz-card" id="qq2">
+        <div class="quiz-q">2. What is the relationship between AI, ML, and Deep Learning?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="answerQuiz('qq2',this,false)"><div class="quiz-option-radio"></div>They are completely separate fields</div>
+          <div class="quiz-option" onclick="answerQuiz('qq2',this,true)"><div class="quiz-option-radio"></div>AI contains ML, which contains Deep Learning</div>
+          <div class="quiz-option" onclick="answerQuiz('qq2',this,false)"><div class="quiz-option-radio"></div>ML contains AI and Deep Learning</div>
+          <div class="quiz-option" onclick="answerQuiz('qq2',this,false)"><div class="quiz-option-radio"></div>Deep Learning is the broadest field</div>
+        </div>
+        <div class="quiz-feedback right" id="fb-qq2">✓ Correct! AI ⊃ ML ⊃ Deep Learning — each is a subset of the one before it.</div>
+      </div>
+      <div class="quiz-card" id="qq3">
+        <div class="quiz-q">3. How does a recommendation system like Netflix work?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="answerQuiz('qq3',this,false)"><div class="quiz-option-radio"></div>It randomly selects movies for each user</div>
+          <div class="quiz-option" onclick="answerQuiz('qq3',this,false)"><div class="quiz-option-radio"></div>Editors manually curate recommendations</div>
+          <div class="quiz-option" onclick="answerQuiz('qq3',this,true)"><div class="quiz-option-radio"></div>It learns from viewing history and similar user patterns</div>
+          <div class="quiz-option" onclick="answerQuiz('qq3',this,false)"><div class="quiz-option-radio"></div>It shows the most popular content to everyone</div>
+        </div>
+        <div class="quiz-feedback right" id="fb-qq3">✓ Correct! Netflix uses collaborative and content-based filtering — learning your preferences and finding similar users.</div>
+      </div>
+      <button class="btn-primary" onclick="submitQuiz('u1')" style="margin-top:1rem">Submit Quiz</button>
+    </div>
+    <div class="quiz-score" id="score-u1">
+      <div class="quiz-score-num" id="score-num-u1">3/3</div>
+      <div style="font-size:15px;font-weight:600;margin-bottom:8px">Quiz Complete! 🎉</div>
+      <div style="font-size:13px;color:var(--text-2);margin-bottom:1rem">You earned <strong>+50 XP</strong> for completing Unit 1 Quiz!</div>
+      <button class="btn-primary" onclick="showPage('unit2')">Continue to Unit 2 →</button>
+    </div>
+  </div>
+
+  <!-- RESOURCES TAB -->
+  <div class="tab-content" id="u1-resources">
+    <h3 style="font-family:var(--font-heading);font-size:1.1rem;margin-bottom:1rem">📥 Downloadable Resources</h3>
+    <div class="resource-item" onclick="downloadResource('AI_ML_Basics_Notes.pdf')">
+      <div class="resource-icon" style="background:var(--coral-light);color:var(--coral)">📄</div>
+      <span class="resource-name">AI & ML Basics — Complete Notes</span>
+      <span class="resource-size">2.4 MB · PDF</span>
+    </div>
+    <div class="resource-item" onclick="downloadResource('Types_of_AI_Cheatsheet.pdf')">
+      <div class="resource-icon" style="background:var(--coral-light);color:var(--coral)">📄</div>
+      <span class="resource-name">Types of AI — Quick Reference Cheatsheet</span>
+      <span class="resource-size">0.8 MB · PDF</span>
+    </div>
+    <div class="resource-item" onclick="downloadResource('AI_Applications_Guide.pdf')">
+      <div class="resource-icon" style="background:var(--coral-light);color:var(--coral)">📄</div>
+      <span class="resource-name">Real-World AI Applications Guide</span>
+      <span class="resource-size">3.1 MB · PDF</span>
+    </div>
+    <div class="resource-item" onclick="downloadResource('Healthcare_AI_Case_Study.pdf')">
+      <div class="resource-icon" style="background:var(--coral-light);color:var(--coral)">📄</div>
+      <span class="resource-name">Case Study: AI in Healthcare (DeepMind)</span>
+      <span class="resource-size">1.6 MB · PDF</span>
+    </div>
+    <div class="resource-item" onclick="downloadResource('Unit1_Slides.pdf')">
+      <div class="resource-icon" style="background:var(--amber-light);color:var(--amber)">📊</div>
+      <span class="resource-name">Unit 1 — Lecture Slides (All 4 Lectures)</span>
+      <span class="resource-size">5.2 MB · PDF</span>
+    </div>
+  </div>
+</div>
+
+<!-- UNIT 2 PAGE -->
+<div class="page fade-in" id="page-unit2">
+  <div class="unit-header">
+    <div class="unit-header-accent" style="background:linear-gradient(90deg,var(--purple),#7f77dd)"></div>
+    <div class="unit-meta" style="margin-bottom:12px">
+      <span class="badge badge-purple">Unit 2</span>
+      <span class="badge" style="background:var(--teal-light);color:var(--teal)">3 Topics</span>
+      <span class="badge" style="background:var(--surface2);color:var(--text-3)">~4 hours</span>
+    </div>
+    <h2>📐 Mathematics for AI/ML</h2>
+    <p>Build the mathematical intuition required to understand ML algorithms. We focus on practical understanding, not just theory.</p>
+  </div>
+  <div class="unit-tabs">
+    <button class="unit-tab active" onclick="switchTab('u2','notes')">📖 Notes</button>
+    <button class="unit-tab" onclick="switchTab('u2','videos')">▶ Videos</button>
+    <button class="unit-tab" onclick="switchTab('u2','casestudy')">🔬 Case Study</button>
+    <button class="unit-tab" onclick="switchTab('u2','quiz')">✏️ Quiz</button>
+    <button class="unit-tab" onclick="switchTab('u2','resources')">📥 Resources</button>
+  </div>
+  <div class="tab-content active" id="u2-notes">
+    <div class="topic-card">
+      <div class="topic-header" onclick="toggleTopic('t4')">
+        <div class="topic-title"><div class="topic-icon" style="background:var(--purple-light)">🔢</div>Linear Algebra Basics</div>
+        <span class="topic-chevron open" id="chevron-t4">▼</span>
+      </div>
+      <div class="topic-body open" id="body-t4">
+        <div class="note-block">
+          <h4>Scalars, Vectors, Matrices, Tensors</h4>
+          <div class="key-point"><span><strong>Scalar:</strong> A single number (e.g., 5, 3.14)</span></div>
+          <div class="key-point"><span><strong>Vector:</strong> A 1D array of numbers → represents features of one data point</span></div>
+          <div class="key-point"><span><strong>Matrix:</strong> A 2D grid of numbers → represents a dataset (rows=samples, columns=features)</span></div>
+          <div class="key-point"><span><strong>Tensor:</strong> N-dimensional array → used in deep learning for images, video</span></div>
+        </div>
+        <div class="formula-block">
+Vector: v = [x₁, x₂, x₃]   e.g., [height, weight, age] = [175, 70, 25]
+
+Matrix A (3×2):
+| 1  2 |
+| 3  4 |
+| 5  6 |
+
+Matrix multiplication: (m×n) × (n×p) = (m×p)</div>
+        <div class="note-block">
+          <h4>Why it matters in ML</h4>
+          Every dataset is a matrix. Every model's learned weights are vectors. Matrix multiplication IS the core operation of neural networks — billions of them per second during training.
+        </div>
+        <div class="example-box">
+          <div class="example-box-label">PRACTICAL EXAMPLE</div>
+          <p>A dataset of 1000 students with 5 features (age, GPA, study hours, attendance, score) is a <strong>1000 × 5 matrix</strong>. Training an ML model means finding the right vector of weights to multiply this matrix by.</p>
+        </div>
+      </div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-header" onclick="toggleTopic('t5')">
+        <div class="topic-title"><div class="topic-icon" style="background:var(--purple-light)">📊</div>Probability & Statistics</div>
+        <span class="topic-chevron" id="chevron-t5">▼</span>
+      </div>
+      <div class="topic-body" id="body-t5">
+        <div class="note-block">
+          <h4>Key Statistical Concepts</h4>
+          <div class="key-point"><span><strong>Mean (μ):</strong> Average value of a dataset</span></div>
+          <div class="key-point"><span><strong>Variance (σ²):</strong> How spread out the data is from the mean</span></div>
+          <div class="key-point"><span><strong>Standard Deviation (σ):</strong> Square root of variance</span></div>
+          <div class="key-point"><span><strong>Probability P(A):</strong> Likelihood of event A occurring (0 to 1)</span></div>
+        </div>
+        <div class="formula-block">
+Mean:      μ = (Σxᵢ) / n
+Variance:  σ² = Σ(xᵢ - μ)² / n
+Std Dev:   σ = √σ²
+Bayes:     P(A|B) = P(B|A) × P(A) / P(B)</div>
+        <div class="example-box">
+          <div class="example-box-label">ML CONNECTION</div>
+          <p>Bayes' Theorem powers Naive Bayes classifiers used in spam detection. P(spam | "win prize") = probability email is spam given it contains "win prize".</p>
+        </div>
+      </div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-header" onclick="toggleTopic('t6')">
+        <div class="topic-title"><div class="topic-icon" style="background:var(--purple-light)">📈</div>Calculus Fundamentals</div>
+        <span class="topic-chevron" id="chevron-t6">▼</span>
+      </div>
+      <div class="topic-body" id="body-t6">
+        <div class="note-block">
+          <h4>Derivatives & Gradient Descent</h4>
+          The derivative tells us the slope (rate of change) of a function. In ML, we use this to minimize the <strong>loss function</strong> — the measure of how wrong our model is.
+          <div class="formula-block">
+Loss Function: L(w) = (1/n) × Σ(yᵢ - ŷᵢ)²
+
+Gradient Descent Update Rule:
+w_new = w_old - α × (∂L/∂w)
+
+where α = learning rate (e.g., 0.01)</div>
+          <div class="key-point"><span>The gradient points in the direction of steepest increase</span></div>
+          <div class="key-point"><span>We move in the <em>opposite</em> direction to minimize loss</span></div>
+          <div class="key-point"><span>Learning rate α controls the step size</span></div>
+        </div>
+        <div class="example-box">
+          <div class="example-box-label">VISUAL INTUITION</div>
+          <p>Imagine you're blindfolded on a hilly landscape trying to find the valley (minimum loss). Gradient descent says: feel which direction slopes downward, take a step, repeat until you can't go any lower.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" id="u2-videos">
+    <div class="grid grid-2">
+      <div class="video-card">
+        <div class="video-thumb" onclick="playVideo('Linear Algebra for ML','22:15')">
+          <div class="video-thumb-inner" style="background:linear-gradient(135deg,#1a0a3e,#534ab7)">
+            <div class="video-play">▶</div>
+            <div class="video-title">Vectors, Matrices & Tensors</div>
+            <div class="video-meta">Unit 2 · Lecture 1</div>
+          </div>
+        </div>
+        <div class="video-info"><span class="video-label">Linear Algebra Essentials</span><span class="video-dur">22:15</span></div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb" onclick="playVideo('Statistics for Data Science','19:40')">
+          <div class="video-thumb-inner" style="background:linear-gradient(135deg,#0a1e1a,#0f5e4a)">
+            <div class="video-play">▶</div>
+            <div class="video-title">Probability & Stats You Actually Need</div>
+            <div class="video-meta">Unit 2 · Lecture 2</div>
+          </div>
+        </div>
+        <div class="video-info"><span class="video-label">Probability & Statistics</span><span class="video-dur">19:40</span></div>
+      </div>
+      <div class="video-card">
+        <div class="video-thumb" onclick="playVideo('Gradient Descent Explained','16:55')">
+          <div class="video-thumb-inner" style="background:linear-gradient(135deg,#1e0a00,#7a3800)">
+            <div class="video-play">▶</div>
+            <div class="video-title">Gradient Descent — Visual Intuition</div>
+            <div class="video-meta">Unit 2 · Lecture 3</div>
+          </div>
+        </div>
+        <div class="video-info"><span class="video-label">Calculus & Optimization</span><span class="video-dur">16:55</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" id="u2-casestudy">
+    <div class="case-study-card">
+      <div class="case-study-header">
+        <h4>📈 Case Study: Math Behind House Price Prediction</h4>
+        <div class="cs-meta">Linear Regression in Real Estate ML Models</div>
+      </div>
+      <div class="case-study-body">
+        <p><strong>Problem:</strong> Predict house prices based on features like area, bedrooms, location, and age.</p><br>
+        <p><strong>Mathematics Applied:</strong></p>
+        <div class="key-point"><span><strong>Linear Algebra:</strong> House data stored as a matrix X (1000 houses × 5 features)</span></div>
+        <div class="key-point"><span><strong>Statistics:</strong> Feature normalization using mean and standard deviation</span></div>
+        <div class="key-point"><span><strong>Calculus:</strong> Gradient descent minimizes prediction error over 1000 iterations</span></div>
+        <div class="formula-block">
+Price = w₁×Area + w₂×Bedrooms + w₃×Location_Score + w₄×Age + bias
+
+Gradient Descent trains w₁,w₂,w₃,w₄ to minimize:
+MSE = (1/n) × Σ(predicted_price - actual_price)²</div>
+        <div class="cs-outcome">
+          <div class="cs-outcome-label">OUTCOME</div>
+          <p>After training, the model achieves ~92% accuracy on predicting house prices. The weights learned: area matters most (w₁=0.45), followed by location (w₃=0.38). This is used by platforms like 99acres and MagicBricks.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" id="u2-quiz">
+    <h3 style="font-family:var(--font-heading);font-size:1.1rem;margin-bottom:1rem">✏️ Unit 2 Self-Assessment Quiz</h3>
+    <div id="quiz-u2-container">
+      <div class="quiz-card" id="qq4">
+        <div class="quiz-q">1. In gradient descent, the learning rate α controls:</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="answerQuiz('qq4',this,false)"><div class="quiz-option-radio"></div>The number of training examples</div>
+          <div class="quiz-option" onclick="answerQuiz('qq4',this,true)"><div class="quiz-option-radio"></div>How large a step we take when updating weights</div>
+          <div class="quiz-option" onclick="answerQuiz('qq4',this,false)"><div class="quiz-option-radio"></div>The number of features in the dataset</div>
+          <div class="quiz-option" onclick="answerQuiz('qq4',this,false)"><div class="quiz-option-radio"></div>The final accuracy of the model</div>
+        </div>
+        <div class="quiz-feedback right" id="fb-qq4">✓ Correct! α is the step size — too small and training is slow, too large and it may overshoot the minimum.</div>
+      </div>
+      <div class="quiz-card" id="qq5">
+        <div class="quiz-q">2. A dataset with 500 samples and 8 features is stored as a matrix of size:</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="answerQuiz('qq5',this,false)"><div class="quiz-option-radio"></div>8 × 500</div>
+          <div class="quiz-option" onclick="answerQuiz('qq5',this,true)"><div class="quiz-option-radio"></div>500 × 8</div>
+          <div class="quiz-option" onclick="answerQuiz('qq5',this,false)"><div class="quiz-option-radio"></div>500 × 500</div>
+          <div class="quiz-option" onclick="answerQuiz('qq5',this,false)"><div class="quiz-option-radio"></div>8 × 8</div>
+        </div>
+        <div class="quiz-feedback right" id="fb-qq5">✓ Correct! Convention is rows=samples, columns=features → 500×8 matrix.</div>
+      </div>
+      <button class="btn-primary" onclick="submitQuiz('u2')" style="margin-top:1rem">Submit Quiz</button>
+    </div>
+    <div class="quiz-score" id="score-u2">
+      <div class="quiz-score-num" id="score-num-u2">2/2</div>
+      <div style="font-size:15px;font-weight:600;margin-bottom:8px">Quiz Complete! 🎉</div>
+      <div style="font-size:13px;color:var(--text-2);margin-bottom:1rem">You earned <strong>+50 XP</strong>!</div>
+      <button class="btn-primary" onclick="showPage('unit3')">Continue to Unit 3 →</button>
+    </div>
+  </div>
+  <div class="tab-content" id="u2-resources">
+    <div class="resource-item" onclick="downloadResource('Math_for_ML_Notes.pdf')"><div class="resource-icon" style="background:var(--coral-light);color:var(--coral)">📄</div><span class="resource-name">Mathematics for ML — Complete Notes</span><span class="resource-size">3.8 MB · PDF</span></div>
+    <div class="resource-item" onclick="downloadResource('Linear_Algebra_Cheatsheet.pdf')"><div class="resource-icon" style="background:var(--coral-light);color:var(--coral)">📄</div><span class="resource-name">Linear Algebra Quick Reference</span><span class="resource-size">1.2 MB · PDF</span></div>
+    <div class="resource-item" onclick="downloadResource('Stats_for_DS.pdf')"><div class="resource-icon" style="background:var(--coral-light);color:var(--coral)">📄</div><span class="resource-name">Probability & Statistics for Data Science</span><span class="resource-size">2.1 MB · PDF</span></div>
+  </div>
+</div>
+
+<!-- UNIT 3 PAGE -->
+<div class="page fade-in" id="page-unit3">
+  <div class="unit-header">
+    <div class="unit-header-accent" style="background:linear-gradient(90deg,var(--teal),#1d9e75)"></div>
+    <div class="unit-meta" style="margin-bottom:12px"><span class="badge badge-teal">Unit 3</span><span class="badge" style="background:var(--surface2);color:var(--text-3)">~3.5 hours</span></div>
+    <h2>📊 Data Handling & Preprocessing</h2>
+    <p>Learn to collect, clean, engineer features, and visualize data — the most critical step in any ML project.</p>
+  </div>
+  <div class="unit-tabs">
+    <button class="unit-tab active" onclick="switchTab('u3','notes')">📖 Notes</button>
+    <button class="unit-tab" onclick="switchTab('u3','videos')">▶ Videos</button>
+    <button class="unit-tab" onclick="switchTab('u3','casestudy')">🔬 Case Study</button>
+    <button class="unit-tab" onclick="switchTab('u3','quiz')">✏️ Quiz</button>
+    <button class="unit-tab" onclick="switchTab('u3','resources')">📥 Resources</button>
+  </div>
+  <div class="tab-content active" id="u3-notes">
+    <div class="topic-card">
+      <div class="topic-header" onclick="toggleTopic('t7')"><div class="topic-title"><div class="topic-icon" style="background:var(--teal-light)">🧹</div>Data Collection & Cleaning</div><span class="topic-chevron open" id="chevron-t7">▼</span></div>
+      <div class="topic-body open" id="body-t7">
+        <div class="note-block"><h4>Common Data Issues</h4>
+          <div class="key-point"><span><strong>Missing values:</strong> NaN entries that must be imputed or dropped</span></div>
+          <div class="key-point"><span><strong>Outliers:</strong> Extreme values that skew model training</span></div>
+          <div class="key-point"><span><strong>Duplicates:</strong> Same record appearing multiple times</span></div>
+          <div class="key-point"><span><strong>Inconsistent formats:</strong> "Jan 1 2024" vs "01/01/2024" vs "2024-01-01"</span></div>
+        </div>
+        <div class="formula-block">
+# Python with Pandas
+import pandas as pd
+df = pd.read_csv('data.csv')
+df.dropna(inplace=True)         # Remove rows with missing values
+df.fillna(df.mean(), inplace=True)  # Fill missing with column mean
+df.drop_duplicates(inplace=True)   # Remove duplicate rows
+df['age'] = df['age'].clip(0, 120) # Remove outliers</div>
+        <div class="example-box"><div class="example-box-label">RULE OF THUMB</div><p>"Garbage in, garbage out" — a model is only as good as its training data. Cleaning data typically takes 60–80% of a data scientist's time.</p></div>
+      </div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-header" onclick="toggleTopic('t8')"><div class="topic-title"><div class="topic-icon" style="background:var(--teal-light)">⚙️</div>Feature Engineering</div><span class="topic-chevron" id="chevron-t8">▼</span></div>
+      <div class="topic-body" id="body-t8">
+        <div class="note-block"><h4>What is Feature Engineering?</h4>
+          Transforming raw data into inputs that help the ML model learn better.
+          <div class="key-point"><span><strong>Normalization/Scaling:</strong> Bring all features to 0–1 range</span></div>
+          <div class="key-point"><span><strong>One-hot encoding:</strong> Convert categories to binary columns</span></div>
+          <div class="key-point"><span><strong>Feature creation:</strong> Create new columns like "age_squared" or "price_per_sqft"</span></div>
+          <div class="key-point"><span><strong>PCA:</strong> Reduce many features to fewer dimensions</span></div>
+        </div>
+        <div class="formula-block">
+# One-hot encoding categories
+df = pd.get_dummies(df, columns=['city'])  
+# "Mumbai" → city_Mumbai=1, city_Delhi=0, city_Pune=0
+
+# Min-Max Normalization
+from sklearn.preprocessing import MinMaxScaler
+scaler = MinMaxScaler()
+df[['age','income']] = scaler.fit_transform(df[['age','income']])</div>
+      </div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-header" onclick="toggleTopic('t9')"><div class="topic-title"><div class="topic-icon" style="background:var(--teal-light)">📈</div>Data Visualization</div><span class="topic-chevron" id="chevron-t9">▼</span></div>
+      <div class="topic-body" id="body-t9">
+        <div class="note-block"><h4>Essential Plot Types</h4>
+          <div class="key-point"><span><strong>Histogram:</strong> Distribution of a single variable</span></div>
+          <div class="key-point"><span><strong>Scatter plot:</strong> Relationship between two variables</span></div>
+          <div class="key-point"><span><strong>Box plot:</strong> Distribution and outliers at a glance</span></div>
+          <div class="key-point"><span><strong>Heatmap/Correlation matrix:</strong> Relationships between all features</span></div>
+        </div>
+        <div class="formula-block">
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+plt.hist(df['age'], bins=30)           # Histogram
+plt.scatter(df['area'], df['price'])   # Scatter
+sns.heatmap(df.corr(), annot=True)     # Correlation heatmap</div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" id="u3-videos">
+    <div class="grid grid-2">
+      <div class="video-card"><div class="video-thumb" onclick="playVideo('Data Cleaning with Pandas','24:30')"><div class="video-thumb-inner" style="background:linear-gradient(135deg,#02201a,#0f6e56)"><div class="video-play">▶</div><div class="video-title">Data Cleaning with Python & Pandas</div><div class="video-meta">Unit 3 · Lecture 1</div></div></div><div class="video-info"><span class="video-label">Cleaning Real-World Data</span><span class="video-dur">24:30</span></div></div>
+      <div class="video-card"><div class="video-thumb" onclick="playVideo('Feature Engineering Masterclass','21:15')"><div class="video-thumb-inner" style="background:linear-gradient(135deg,#021a20,#0f566e)"><div class="video-play">▶</div><div class="video-title">Feature Engineering in Practice</div><div class="video-meta">Unit 3 · Lecture 2</div></div></div><div class="video-info"><span class="video-label">Feature Engineering</span><span class="video-dur">21:15</span></div></div>
+      <div class="video-card"><div class="video-thumb" onclick="playVideo('Data Visualization with Seaborn','18:50')"><div class="video-thumb-inner" style="background:linear-gradient(135deg,#0e0e2a,#2a2a6e)"><div class="video-play">▶</div><div class="video-title">Visualizing Data with Matplotlib & Seaborn</div><div class="video-meta">Unit 3 · Lecture 3</div></div></div><div class="video-info"><span class="video-label">Data Visualization</span><span class="video-dur">18:50</span></div></div>
+    </div>
+  </div>
+  <div class="tab-content" id="u3-casestudy">
+    <div class="case-study-card">
+      <div class="case-study-header"><h4>🧹 Case Study: Customer Churn Prediction — Data Preprocessing Pipeline</h4><div class="cs-meta">Telecom Industry · 50,000 customer records</div></div>
+      <div class="case-study-body">
+        <p><strong>Problem:</strong> A telecom company wants to predict which customers will cancel their subscription (churn) in the next month.</p><br>
+        <p><strong>Raw Data Issues Found:</strong></p>
+        <div class="key-point"><span>2,300 missing values in "monthly_charges" column</span></div>
+        <div class="key-point"><span>800 duplicate customer records</span></div>
+        <div class="key-point"><span>"contract_type" stored as text ("Monthly", "Annual")</span></div>
+        <div class="key-point"><span>Outliers: some customers with -50 tenure (data entry errors)</span></div>
+        <div class="cs-outcome"><div class="cs-outcome-label">PREPROCESSING STEPS TAKEN</div>
+          <p>1. Imputed missing charges with median. 2. Removed 800 duplicates. 3. One-hot encoded contract type. 4. Clipped tenure to 0–100 months. 5. Normalized all numerical features. Result: Clean 49,200-row dataset ready for training → model achieved 87% churn prediction accuracy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" id="u3-quiz">
+    <h3 style="font-family:var(--font-heading);font-size:1.1rem;margin-bottom:1rem">✏️ Unit 3 Quiz</h3>
+    <div id="quiz-u3-container">
+      <div class="quiz-card" id="qq6">
+        <div class="quiz-q">1. What does one-hot encoding do to categorical data?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="answerQuiz('qq6',this,false)"><div class="quiz-option-radio"></div>Converts text to integers (1, 2, 3...)</div>
+          <div class="quiz-option" onclick="answerQuiz('qq6',this,true)"><div class="quiz-option-radio"></div>Creates binary columns for each category</div>
+          <div class="quiz-option" onclick="answerQuiz('qq6',this,false)"><div class="quiz-option-radio"></div>Deletes non-numeric columns</div>
+          <div class="quiz-option" onclick="answerQuiz('qq6',this,false)"><div class="quiz-option-radio"></div>Normalizes values between 0 and 1</div>
+        </div>
+        <div class="quiz-feedback right" id="fb-qq6">✓ Correct! One-hot encoding creates a binary (0/1) column for each unique category value.</div>
+      </div>
+      <button class="btn-primary" onclick="submitQuiz('u3')" style="margin-top:1rem">Submit Quiz</button>
+    </div>
+    <div class="quiz-score" id="score-u3"><div class="quiz-score-num" id="score-num-u3">1/1</div><div style="font-size:15px;font-weight:600;margin-bottom:8px">Nice! 🎉</div><div style="font-size:13px;color:var(--text-2);margin-bottom:1rem">+50 XP earned!</div><button class="btn-primary" onclick="showPage('unit4')">Continue to Unit 4 →</button></div>
+  </div>
+  <div class="tab-content" id="u3-resources">
+    <div class="resource-item" onclick="downloadResource('Data_Preprocessing_Guide.pdf')"><div class="resource-icon" style="background:var(--coral-light);color:var(--coral)">📄</div><span class="resource-name">Data Preprocessing Complete Guide</span><span class="resource-size">4.2 MB · PDF</span></div>
+    <div class="resource-item" onclick="downloadResource('Pandas_Cheatsheet.pdf')"><div class="resource-icon" style="background:var(--coral-light);color:var(--coral)">📄</div><span class="resource-name">Pandas & NumPy Cheatsheet</span><span class="resource-size">1.5 MB · PDF</span></div>
+    <div class="resource-item" onclick="downloadResource('Sample_Dataset.csv')"><div class="resource-icon" style="background:var(--teal-light);color:var(--teal)">📊</div><span class="resource-name">Sample Dataset for Practice (CSV)</span><span class="resource-size">2.8 MB · CSV</span></div>
+  </div>
+</div>
+
+<!-- UNIT 4 PAGE -->
+<div class="page fade-in" id="page-unit4">
+  <div class="unit-header">
+    <div class="unit-header-accent" style="background:linear-gradient(90deg,var(--coral),#d85a30)"></div>
+    <div class="unit-meta" style="margin-bottom:12px"><span class="badge badge-coral">Unit 4</span><span class="badge" style="background:var(--surface2);color:var(--text-3)">~5 hours</span></div>
+    <h2>⚙️ Machine Learning Algorithms</h2>
+    <p>Dive into the core algorithms that power modern ML systems — from linear regression to K-Means clustering.</p>
+  </div>
+  <div class="unit-tabs">
+    <button class="unit-tab active" onclick="switchTab('u4','notes')">📖 Notes</button>
+    <button class="unit-tab" onclick="switchTab('u4','visuals')">🎨 Visualizations</button>
+    <button class="unit-tab" onclick="switchTab('u4','casestudy')">🔬 Case Study</button>
+    <button class="unit-tab" onclick="switchTab('u4','quiz')">✏️ Quiz</button>
+    <button class="unit-tab" onclick="switchTab('u4','resources')">📥 Resources</button>
+  </div>
+  <div class="tab-content active" id="u4-notes">
+    <div class="topic-card">
+      <div class="topic-header" onclick="toggleTopic('t10')"><div class="topic-title"><div class="topic-icon" style="background:var(--coral-light)">📏</div>Supervised Learning — Regression</div><span class="topic-chevron open" id="chevron-t10">▼</span></div>
+      <div class="topic-body open" id="body-t10">
+        <div class="note-block"><h4>Linear Regression</h4>
+          Predicts a continuous value (e.g., house price, temperature) by finding the best-fit line through training data.
+          <div class="formula-block">ŷ = w₁x₁ + w₂x₂ + ... + b   (linear equation)
+Cost: MSE = (1/n)Σ(y - ŷ)²
+Train by: minimizing MSE via gradient descent</div>
+          <div class="key-point"><span>Simple Linear Regression: one input feature</span></div>
+          <div class="key-point"><span>Multiple Linear Regression: many input features</span></div>
+          <div class="key-point"><span>Polynomial Regression: captures curved relationships</span></div>
+        </div>
+        <div class="note-block"><h4>Classification (Logistic Regression)</h4>
+          Predicts a discrete class label (spam/not spam, yes/no, cat/dog).
+          <div class="formula-block">P(y=1) = sigmoid(w·x + b) = 1 / (1 + e^(-z))
+Decision: if P > 0.5 → class 1, else class 0</div>
+          <div class="example-box"><div class="example-box-label">REAL-WORLD APPLICATION</div><p><strong>Fraud Detection:</strong> A bank uses logistic regression to classify each transaction as fraud (1) or legitimate (0) based on amount, location, time, and spending pattern features.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-header" onclick="toggleTopic('t11')"><div class="topic-title"><div class="topic-icon" style="background:var(--coral-light)">🔵</div>Unsupervised Learning — Clustering</div><span class="topic-chevron" id="chevron-t11">▼</span></div>
+      <div class="topic-body" id="body-t11">
+        <div class="note-block"><h4>K-Means Clustering</h4>
+          Groups data points into K clusters based on similarity — without any labels.
+          <div class="formula-block">
+1. Initialize K random centroids
+2. Assign each point to nearest centroid
+3. Recalculate centroids as mean of assigned points
+4. Repeat 2-3 until convergence</div>
+          <div class="key-point"><span><strong>Customer segmentation:</strong> Group customers by behavior</span></div>
+          <div class="key-point"><span><strong>Image compression:</strong> Reduce colors to K representatives</span></div>
+          <div class="key-point"><span><strong>Document clustering:</strong> Group news articles by topic</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-header" onclick="toggleTopic('t12')"><div class="topic-title"><div class="topic-icon" style="background:var(--coral-light)">📊</div>Model Evaluation Metrics</div><span class="topic-chevron" id="chevron-t12">▼</span></div>
+      <div class="topic-body" id="body-t12">
+        <div class="note-block"><h4>Classification Metrics</h4>
+          <div class="formula-block">
+Accuracy  = (TP + TN) / (TP + TN + FP + FN)
+Precision = TP / (TP + FP)   ← "of predicted positives, how many were right?"
+Recall    = TP / (TP + FN)   ← "of actual positives, how many did we catch?"
+F1-Score  = 2 × (Precision × Recall) / (Precision + Recall)</div>
+        </div>
+        <div class="note-block"><h4>Regression Metrics</h4>
+          <div class="formula-block">
+MAE  = (1/n)Σ|y - ŷ|          ← Mean Absolute Error
+MSE  = (1/n)Σ(y - ŷ)²         ← Mean Squared Error
+RMSE = √MSE                    ← Root Mean Squared Error
+R²   = 1 - SS_res/SS_tot       ← 1.0 = perfect fit</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" id="u4-visuals">
+    <h3 style="font-family:var(--font-heading);font-size:1rem;margin-bottom:1rem">🎨 Algorithm Visualizations</h3>
+    <div class="card" style="margin-bottom:1rem">
+      <h4 style="font-size:14px;font-weight:600;margin-bottom:12px">K-Means Clustering — Step by Step</h4>
+      <div id="kmeans-viz" style="min-height:200px;background:var(--surface2);border-radius:var(--radius-sm);padding:1rem;position:relative;overflow:hidden">
+        <canvas id="kmeansCanvas" width="500" height="200" style="width:100%;max-width:500px"></canvas>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn-ghost" style="font-size:13px;padding:6px 14px" onclick="kmeansStep()">▶ Next Step</button>
+        <button class="btn-ghost" style="font-size:13px;padding:6px 14px" onclick="kmeansReset()">↺ Reset</button>
+      </div>
+    </div>
+    <div class="card">
+      <h4 style="font-size:14px;font-weight:600;margin-bottom:12px">Decision Boundary Visualization</h4>
+      <p style="font-size:13px;color:var(--text-2);margin-bottom:1rem">A linear classifier separates two classes with a decision boundary line. Points above → Class A; below → Class B.</p>
+      <div style="background:var(--surface2);border-radius:var(--radius-sm);padding:1rem">
+        <canvas id="dbCanvas" width="400" height="200" style="width:100%;max-width:400px"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" id="u4-casestudy">
+    <div class="case-study-card">
+      <div class="case-study-header"><h4>📦 Case Study: Predictive Analytics for E-Commerce Inventory</h4><div class="cs-meta">Flipkart Supply Chain Optimization · 2023</div></div>
+      <div class="case-study-body">
+        <p><strong>Problem:</strong> Flipkart needs to predict which products to stock at which warehouses before demand spikes (festivals, sales).</p><br>
+        <p><strong>ML Approach:</strong></p>
+        <div class="key-point"><span><strong>Regression:</strong> Predict demand quantity (continuous) per SKU per city</span></div>
+        <div class="key-point"><span><strong>Classification:</strong> Classify products as "high demand" / "low demand" for priority restocking</span></div>
+        <div class="key-point"><span><strong>Clustering:</strong> Group cities by similar buying patterns to optimize warehouse placement</span></div>
+        <div class="cs-outcome"><div class="cs-outcome-label">BUSINESS IMPACT</div>
+          <p>Reduced stockouts by 34%, cut excess inventory costs by ₹120 crore annually, and improved same-day delivery fulfillment rate from 71% to 89% during Diwali sale season.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" id="u4-quiz">
+    <h3 style="font-family:var(--font-heading);font-size:1.1rem;margin-bottom:1rem">✏️ Unit 4 Quiz</h3>
+    <div id="quiz-u4-container">
+      <div class="quiz-card" id="qq7">
+        <div class="quiz-q">1. Which metric is most appropriate when false negatives are very costly (e.g., detecting cancer)?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="answerQuiz('qq7',this,false)"><div class="quiz-option-radio"></div>Accuracy</div>
+          <div class="quiz-option" onclick="answerQuiz('qq7',this,false)"><div class="quiz-option-radio"></div>Precision</div>
+          <div class="quiz-option" onclick="answerQuiz('qq7',this,true)"><div class="quiz-option-radio"></div>Recall</div>
+          <div class="quiz-option" onclick="answerQuiz('qq7',this,false)"><div class="quiz-option-radio"></div>MSE</div>
+        </div>
+        <div class="quiz-feedback right" id="fb-qq7">✓ Correct! Recall measures how many actual positives we caught. For cancer, missing a positive (false negative) is far more costly than a false alarm.</div>
+      </div>
+      <div class="quiz-card" id="qq8">
+        <div class="quiz-q">2. K-Means is an example of:</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="answerQuiz('qq8',this,false)"><div class="quiz-option-radio"></div>Supervised Learning</div>
+          <div class="quiz-option" onclick="answerQuiz('qq8',this,true)"><div class="quiz-option-radio"></div>Unsupervised Learning</div>
+          <div class="quiz-option" onclick="answerQuiz('qq8',this,false)"><div class="quiz-option-radio"></div>Reinforcement Learning</div>
+          <div class="quiz-option" onclick="answerQuiz('qq8',this,false)"><div class="quiz-option-radio"></div>Semi-supervised Learning</div>
+        </div>
+        <div class="quiz-feedback right" id="fb-qq8">✓ Correct! K-Means is unsupervised — it finds patterns without labeled data.</div>
+      </div>
+      <button class="btn-primary" onclick="submitQuiz('u4')" style="margin-top:1rem">Submit Quiz</button>
+    </div>
+    <div class="quiz-score" id="score-u4"><div class="quiz-score-num" id="score-num-u4">2/2</div><div style="font-size:15px;font-weight:600;margin-bottom:8px">Excellent! 🎉</div><div style="font-size:13px;color:var(--text-2);margin-bottom:1rem">+50 XP earned!</div><button class="btn-primary" onclick="showPage('unit5')">Continue to Unit 5 →</button></div>
+  </div>
+  <div class="tab-content" id="u4-resources">
+    <div class="resource-item" onclick="downloadResource('ML_Algorithms_Notes.pdf')"><div class="resource-icon" style="background:var(--coral-light);color:var(--coral)">📄</div><span class="resource-name">ML Algorithms — Complete Notes</span><span class="resource-size">5.1 MB · PDF</span></div>
+    <div class="resource-item" onclick="downloadResource('Sklearn_Cheatsheet.pdf')"><div class="resource-icon" style="background:var(--coral-light);color:var(--coral)">📄</div><span class="resource-name">Scikit-Learn API Cheatsheet</span><span class="resource-size">1.8 MB · PDF</span></div>
+  </div>
+</div>
+
+<!-- UNIT 5 PAGE -->
+<div class="page fade-in" id="page-unit5">
+  <div class="unit-header">
+    <div class="unit-header-accent" style="background:linear-gradient(90deg,var(--amber),#ef9f27)"></div>
+    <div class="unit-meta" style="margin-bottom:12px"><span class="badge badge-amber">Unit 5</span><span class="badge" style="background:var(--surface2);color:var(--text-3)">~5 hours</span></div>
+    <h2>🧠 Deep Learning & AI Applications</h2>
+    <p>Explore neural networks, deep learning architectures, and state-of-the-art AI applications from self-driving cars to conversational AI.</p>
+  </div>
+  <div class="unit-tabs">
+    <button class="unit-tab active" onclick="switchTab('u5','notes')">📖 Notes</button>
+    <button class="unit-tab" onclick="switchTab('u5','visuals')">🧠 Neural Net</button>
+    <button class="unit-tab" onclick="switchTab('u5','casestudy')">🔬 Case Study</button>
+    <button class="unit-tab" onclick="switchTab('u5','quiz')">✏️ Quiz</button>
+    <button class="unit-tab" onclick="switchTab('u5','resources')">📥 Resources</button>
+  </div>
+  <div class="tab-content active" id="u5-notes">
+    <div class="topic-card">
+      <div class="topic-header" onclick="toggleTopic('t13')"><div class="topic-title"><div class="topic-icon" style="background:var(--amber-light)">🧠</div>Neural Networks Basics</div><span class="topic-chevron open" id="chevron-t13">▼</span></div>
+      <div class="topic-body open" id="body-t13">
+        <div class="note-block"><h4>How a Neural Network Works</h4>
+          Inspired by the human brain — neurons connected by weighted edges, organized in layers.
+          <div class="key-point"><span><strong>Input Layer:</strong> Receives raw data (pixels, numbers, text)</span></div>
+          <div class="key-point"><span><strong>Hidden Layers:</strong> Learn intermediate representations</span></div>
+          <div class="key-point"><span><strong>Output Layer:</strong> Produces final prediction (class, number)</span></div>
+        </div>
+        <div class="formula-block">
+Forward pass: z = w·x + b
+Activation:   a = ReLU(z) = max(0, z)
+Output:       ŷ = softmax(z_final)
+
+Backpropagation: compute ∂L/∂w for each layer
+Update:          w = w - α × ∂L/∂w</div>
+        <div class="example-box"><div class="example-box-label">ANALOGY</div><p>Think of a neural network like a company hierarchy. The CEO (output) makes decisions based on info from managers (hidden layers), who got their info from employees (input layer). Training adjusts how much weight each manager's opinion gets.</p></div>
+      </div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-header" onclick="toggleTopic('t14')"><div class="topic-title"><div class="topic-icon" style="background:var(--amber-light)">🏗️</div>Deep Learning Overview</div><span class="topic-chevron" id="chevron-t14">▼</span></div>
+      <div class="topic-body" id="body-t14">
+        <div class="note-block"><h4>Popular Deep Learning Architectures</h4>
+          <div class="key-point"><span><strong>CNN (Convolutional Neural Network):</strong> Image recognition, object detection</span></div>
+          <div class="key-point"><span><strong>RNN / LSTM:</strong> Sequential data, time series, speech recognition</span></div>
+          <div class="key-point"><span><strong>Transformer:</strong> NLP, ChatGPT, translation, summarization</span></div>
+          <div class="key-point"><span><strong>GAN (Generative Adversarial Network):</strong> Image/video generation, deepfakes</span></div>
+        </div>
+        <div class="note-block"><h4>Key AI Frameworks</h4>
+          <div class="key-point"><span><strong>TensorFlow:</strong> Google's production-grade DL framework</span></div>
+          <div class="key-point"><span><strong>PyTorch:</strong> Research-friendly, dominant in academia</span></div>
+          <div class="key-point"><span><strong>Keras:</strong> High-level API, easy to get started with</span></div>
+          <div class="key-point"><span><strong>Hugging Face:</strong> Pre-trained transformer models for NLP</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="topic-card">
+      <div class="topic-header" onclick="toggleTopic('t15')"><div class="topic-title"><div class="topic-icon" style="background:var(--amber-light)">🌟</div>Real-World AI Applications</div><span class="topic-chevron" id="chevron-t15">▼</span></div>
+      <div class="topic-body" id="body-t15">
+        <div class="grid grid-2">
+          <div class="note-block"><h4>🚗 Self-Driving Cars</h4>Use CNNs for object detection, LIDAR for 3D mapping, reinforcement learning for driving decisions. Tesla, Waymo, Ola all use variants.</div>
+          <div class="note-block"><h4>💬 Conversational AI</h4>GPT-4, Gemini, Claude use transformer architecture with RLHF training. Powers customer support, code generation, tutoring.</div>
+          <div class="note-block"><h4>🖼️ Image Recognition</h4>Google Photos uses CNN to identify faces, objects, places. Instagram uses it for content moderation.</div>
+          <div class="note-block"><h4>🎵 AI in Music & Art</h4>Suno generates music, DALL-E creates images, Runway generates video — all based on diffusion models or transformers.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" id="u5-visuals">
+    <h3 style="font-family:var(--font-heading);font-size:1rem;margin-bottom:1rem">🧠 Interactive Neural Network Diagram</h3>
+    <div class="card" style="margin-bottom:1rem">
+      <p style="font-size:13px;color:var(--text-2);margin-bottom:1rem">A 3-layer neural network for image classification (Input → Hidden × 2 → Output)</p>
+      <div class="nn-viz">
+        <div class="nn-layer">
+          <div class="nn-layer-label">INPUT</div>
+          <div class="nn-node input">x₁</div>
+          <div class="nn-node input">x₂</div>
+          <div class="nn-node input">x₃</div>
+          <div class="nn-node input">x₄</div>
+        </div>
+        <div class="nn-arrow">→</div>
+        <div class="nn-layer">
+          <div class="nn-layer-label">HIDDEN 1</div>
+          <div class="nn-node hidden">h₁</div>
+          <div class="nn-node hidden">h₂</div>
+          <div class="nn-node hidden">h₃</div>
+          <div class="nn-node hidden">h₄</div>
+          <div class="nn-node hidden">h₅</div>
+        </div>
+        <div class="nn-arrow">→</div>
+        <div class="nn-layer">
+          <div class="nn-layer-label">HIDDEN 2</div>
+          <div class="nn-node hidden">h₁</div>
+          <div class="nn-node hidden">h₂</div>
+          <div class="nn-node hidden">h₃</div>
+          <div class="nn-node hidden">h₄</div>
+        </div>
+        <div class="nn-arrow">→</div>
+        <div class="nn-layer">
+          <div class="nn-layer-label">OUTPUT</div>
+          <div class="nn-node output">Cat</div>
+          <div class="nn-node output">Dog</div>
+          <div class="nn-node output">Bird</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:1rem;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:6px"><div style="width:12px;height:12px;border-radius:50%;background:var(--accent-light);border:2px solid var(--accent)"></div><span style="font-size:12px;color:var(--text-2)">Input neurons</span></div>
+        <div style="display:flex;align-items:center;gap:6px"><div style="width:12px;height:12px;border-radius:50%;background:var(--purple-light);border:2px solid var(--purple)"></div><span style="font-size:12px;color:var(--text-2)">Hidden neurons</span></div>
+        <div style="display:flex;align-items:center;gap:6px"><div style="width:12px;height:12px;border-radius:50%;background:var(--teal-light);border:2px solid var(--teal)"></div><span style="font-size:12px;color:var(--text-2)">Output neurons</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <h4 style="font-size:14px;font-weight:600;margin-bottom:8px">CNN for Image Recognition</h4>
+      <p style="font-size:13px;color:var(--text-2);margin-bottom:12px">How a Convolutional Neural Network processes an image:</p>
+      <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:8px">
+        <div style="background:var(--accent-light);border-radius:8px;padding:10px 12px;min-width:90px;text-align:center;flex-shrink:0">
+          <div style="font-size:20px;margin-bottom:4px">🖼️</div>
+          <div style="font-size:11px;font-weight:700;color:var(--accent)">INPUT</div>
+          <div style="font-size:10px;color:var(--text-3)">224×224px</div>
+        </div>
+        <div style="align-self:center;color:var(--text-3)">→</div>
+        <div style="background:var(--purple-light);border-radius:8px;padding:10px 12px;min-width:90px;text-align:center;flex-shrink:0">
+          <div style="font-size:11px;font-weight:700;color:var(--purple)">CONV LAYER</div>
+          <div style="font-size:10px;color:var(--text-3)">Filter edges, colors</div>
+        </div>
+        <div style="align-self:center;color:var(--text-3)">→</div>
+        <div style="background:var(--teal-light);border-radius:8px;padding:10px 12px;min-width:90px;text-align:center;flex-shrink:0">
+          <div style="font-size:11px;font-weight:700;color:var(--teal)">POOLING</div>
+          <div style="font-size:10px;color:var(--text-3)">Reduce dimensions</div>
+        </div>
+        <div style="align-self:center;color:var(--text-3)">→</div>
+        <div style="background:var(--amber-light);border-radius:8px;padding:10px 12px;min-width:90px;text-align:center;flex-shrink:0">
+          <div style="font-size:11px;font-weight:700;color:var(--amber)">CONV×3</div>
+          <div style="font-size:10px;color:var(--text-3)">Learn features</div>
+        </div>
+        <div style="align-self:center;color:var(--text-3)">→</div>
+        <div style="background:var(--coral-light);border-radius:8px;padding:10px 12px;min-width:90px;text-align:center;flex-shrink:0">
+          <div style="font-size:20px;margin-bottom:4px">🐱</div>
+          <div style="font-size:11px;font-weight:700;color:var(--coral)">OUTPUT</div>
+          <div style="font-size:10px;color:var(--text-3)">Cat: 97.3%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" id="u5-casestudy">
+    <div class="case-study-card">
+      <div class="case-study-header"><h4>🖼️ Case Study: Building an Image Recognition System for Quality Control</h4><div class="cs-meta">Manufacturing Industry · Defect Detection with CNN</div></div>
+      <div class="case-study-body">
+        <p><strong>Problem:</strong> A semiconductor manufacturer needs to detect microscopic defects in chips on a production line — currently done by humans with microscopes (slow, expensive, error-prone).</p><br>
+        <p><strong>Deep Learning Solution:</strong></p>
+        <div class="key-point"><span>Collected 50,000 labeled chip images (defective vs. good)</span></div>
+        <div class="key-point"><span>Trained a ResNet-50 CNN (pre-trained on ImageNet, fine-tuned)</span></div>
+        <div class="key-point"><span>Model deployed on Raspberry Pi cameras on production line</span></div>
+        <div class="key-point"><span>Real-time classification: 0.3ms per chip image</span></div>
+        <div class="cs-outcome"><div class="cs-outcome-label">RESULTS</div>
+          <p>Defect detection accuracy: 99.2% (vs. 94% by human inspectors). Production speed increased 5x. Reduced quality control costs by 60%. Similar systems are used by Samsung, TSMC, and Bosch.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" id="u5-quiz">
+    <h3 style="font-family:var(--font-heading);font-size:1.1rem;margin-bottom:1rem">✏️ Unit 5 Quiz</h3>
+    <div id="quiz-u5-container">
+      <div class="quiz-card" id="qq9">
+        <div class="quiz-q">1. Which deep learning architecture is best suited for image recognition tasks?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="answerQuiz('qq9',this,false)"><div class="quiz-option-radio"></div>RNN (Recurrent Neural Network)</div>
+          <div class="quiz-option" onclick="answerQuiz('qq9',this,true)"><div class="quiz-option-radio"></div>CNN (Convolutional Neural Network)</div>
+          <div class="quiz-option" onclick="answerQuiz('qq9',this,false)"><div class="quiz-option-radio"></div>Transformer</div>
+          <div class="quiz-option" onclick="answerQuiz('qq9',this,false)"><div class="quiz-option-radio"></div>Linear Regression</div>
+        </div>
+        <div class="quiz-feedback right" id="fb-qq9">✓ Correct! CNNs use convolutional filters to detect spatial features in images — edges, textures, shapes.</div>
+      </div>
+      <div class="quiz-card" id="qq10">
+        <div class="quiz-q">2. What does "backpropagation" do in neural network training?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="answerQuiz('qq10',this,false)"><div class="quiz-option-radio"></div>Makes predictions on new data</div>
+          <div class="quiz-option" onclick="answerQuiz('qq10',this,false)"><div class="quiz-option-radio"></div>Adds more layers to the network</div>
+          <div class="quiz-option" onclick="answerQuiz('qq10',this,true)"><div class="quiz-option-radio"></div>Computes gradients to update weights</div>
+          <div class="quiz-option" onclick="answerQuiz('qq10',this,false)"><div class="quiz-option-radio"></div>Preprocesses input data</div>
+        </div>
+        <div class="quiz-feedback right" id="fb-qq10">✓ Correct! Backprop uses the chain rule to compute ∂L/∂w for every weight in the network, enabling gradient descent updates.</div>
+      </div>
+      <button class="btn-primary" onclick="submitQuiz('u5')" style="margin-top:1rem">Submit Quiz</button>
+    </div>
+    <div class="quiz-score" id="score-u5"><div class="quiz-score-num" id="score-num-u5">2/2</div><div style="font-size:15px;font-weight:600;margin-bottom:8px">Outstanding! 🎉</div><div style="font-size:13px;color:var(--text-2);margin-bottom:1rem">+50 XP earned! Now tackle the Final Project!</div><button class="btn-primary" onclick="showPage('project')">Go to Final Project 🚀</button></div>
+  </div>
+  <div class="tab-content" id="u5-resources">
+    <div class="resource-item" onclick="downloadResource('Deep_Learning_Notes.pdf')"><div class="resource-icon" style="background:var(--coral-light);color:var(--coral)">📄</div><span class="resource-name">Deep Learning — Complete Notes</span><span class="resource-size">6.2 MB · PDF</span></div>
+    <div class="resource-item" onclick="downloadResource('Neural_Networks_Cheatsheet.pdf')"><div class="resource-icon" style="background:var(--coral-light);color:var(--coral)">📄</div><span class="resource-name">Neural Networks Quick Reference</span><span class="resource-size">2.1 MB · PDF</span></div>
+    <div class="resource-item" onclick="downloadResource('TensorFlow_Keras_Guide.pdf')"><div class="resource-icon" style="background:var(--coral-light);color:var(--coral)">📄</div><span class="resource-name">TensorFlow & Keras Starter Guide</span><span class="resource-size">3.4 MB · PDF</span></div>
+  </div>
+</div>
+
+<!-- FINAL PROJECT PAGE -->
+<div class="page fade-in" id="page-project">
+  <div class="unit-header">
+    <div class="unit-header-accent" style="background:linear-gradient(90deg,var(--green),#639922)"></div>
+    <div class="unit-meta" style="margin-bottom:12px"><span class="badge badge-green">Capstone</span><span class="badge" style="background:var(--amber-light);color:var(--amber)">Integrates All 5 Units</span></div>
+    <h2>🚀 Final Project: End-to-End ML System</h2>
+    <p>Build a complete, deployable machine learning application that integrates concepts from all 5 units into a real-world solution.</p>
+  </div>
+  <div class="grid grid-2" style="margin-bottom:1.5rem">
+    <div class="card" style="background:var(--green-light);border-color:var(--green)">
+      <h4 style="font-size:14px;font-weight:600;color:var(--green);margin-bottom:6px">📋 Project Brief</h4>
+      <p style="font-size:13px;color:var(--text-2)">Build a Student Performance Prediction System that predicts a student's final exam score and suggests personalized study recommendations using a trained ML model.</p>
+    </div>
+    <div class="card">
+      <h4 style="font-size:14px;font-weight:600;margin-bottom:6px">🎯 Learning Outcomes</h4>
+      <div class="key-point"><span style="font-size:13px">Collect and preprocess a real dataset</span></div>
+      <div class="key-point"><span style="font-size:13px">Train and evaluate multiple ML models</span></div>
+      <div class="key-point"><span style="font-size:13px">Build a simple web interface for predictions</span></div>
+      <div class="key-point"><span style="font-size:13px">Document and present your findings</span></div>
+    </div>
+  </div>
+  <h3 style="font-family:var(--font-heading);font-size:1rem;margin-bottom:1rem">📌 Project Milestones</h3>
+  <div class="project-step">
+    <div class="project-step-num">1</div>
+    <div class="project-step-content">
+      <h4>Data Collection & Exploration <span class="badge badge-blue" style="font-size:10px;vertical-align:middle">Unit 1+3</span></h4>
+      <p>Download the UCI Student Performance dataset. Understand AI applications in education. Perform EDA (exploratory data analysis).</p>
+      <div class="milestone" style="margin-top:8px"><div class="milestone-label">DELIVERABLE</div><p>EDA report with 5+ visualizations and key insights</p></div>
+    </div>
+  </div>
+  <div class="project-step">
+    <div class="project-step-num">2</div>
+    <div class="project-step-content">
+      <h4>Mathematical Analysis <span class="badge badge-purple" style="font-size:10px;vertical-align:middle">Unit 2</span></h4>
+      <p>Compute correlation matrix, normalize features using z-score, analyze feature distributions.</p>
+      <div class="milestone" style="margin-top:8px"><div class="milestone-label">DELIVERABLE</div><p>Feature correlation heatmap + normalization code</p></div>
+    </div>
+  </div>
+  <div class="project-step">
+    <div class="project-step-num">3</div>
+    <div class="project-step-content">
+      <h4>Preprocessing Pipeline <span class="badge badge-teal" style="font-size:10px;vertical-align:middle">Unit 3</span></h4>
+      <p>Clean missing data, encode categorical variables, split into train/test sets (80/20), apply feature scaling.</p>
+      <div class="milestone" style="margin-top:8px"><div class="milestone-label">DELIVERABLE</div><p>Clean dataset + preprocessing code (Pandas/Sklearn)</p></div>
+    </div>
+  </div>
+  <div class="project-step">
+    <div class="project-step-num">4</div>
+    <div class="project-step-content">
+      <h4>Model Training & Evaluation <span class="badge badge-coral" style="font-size:10px;vertical-align:middle">Unit 4</span></h4>
+      <p>Train: Linear Regression, Random Forest, and SVM. Compare using RMSE, R², MAE. Select best model.</p>
+      <div class="milestone" style="margin-top:8px"><div class="milestone-label">DELIVERABLE</div><p>Model comparison table + best model saved as .pkl</p></div>
+    </div>
+  </div>
+  <div class="project-step">
+    <div class="project-step-num">5</div>
+    <div class="project-step-content">
+      <h4>Deep Learning Enhancement <span class="badge badge-amber" style="font-size:10px;vertical-align:middle">Unit 5</span></h4>
+      <p>Build a small neural network with Keras. Compare its performance vs. traditional ML. Visualize training curves.</p>
+      <div class="milestone" style="margin-top:8px"><div class="milestone-label">DELIVERABLE</div><p>Keras model code + loss/accuracy plots</p></div>
+    </div>
+  </div>
+  <div class="project-step">
+    <div class="project-step-num">6</div>
+    <div class="project-step-content">
+      <h4>Deployment & Presentation 🎓</h4>
+      <p>Build a simple Flask/Streamlit web app. Present findings in a 5-slide deck. Submit code on GitHub.</p>
+      <div class="milestone" style="margin-top:8px"><div class="milestone-label">FINAL DELIVERABLE</div><p>Working web app + GitHub repo + presentation deck</p></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:1.5rem;background:var(--accent-light);border-color:var(--accent)">
+    <h4 style="font-size:14px;font-weight:600;color:var(--accent);margin-bottom:8px">🏆 Evaluation Criteria</h4>
+    <div class="grid grid-4">
+      <div class="stat-card"><div class="stat-num" style="color:var(--accent);font-size:1.4rem">30%</div><div class="stat-label">Code Quality</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--purple);font-size:1.4rem">25%</div><div class="stat-label">Model Performance</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--teal);font-size:1.4rem">25%</div><div class="stat-label">Documentation</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--coral);font-size:1.4rem">20%</div><div class="stat-label">Presentation</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FORUM PAGE -->
+<div class="page fade-in" id="page-forum">
+  <div class="unit-header">
+    <div class="unit-header-accent" style="background:linear-gradient(90deg,var(--text-3),var(--text-2))"></div>
+    <h2>💬 Discussion Forum</h2>
+    <p>Ask questions, share insights, and learn together with fellow AIML Academy students.</p>
+  </div>
+  <div style="margin-bottom:1rem">
+    <div class="forum-input-row">
+      <input class="forum-input" id="newPostInput" placeholder="Ask a question or share something you learned…">
+      <button class="forum-submit" onclick="addForumPost()">Post</button>
+    </div>
+  </div>
+  <div id="forumPosts">
+    <div class="forum-post">
+      <div class="forum-avatar" style="background:var(--accent)">PR</div>
+      <div class="forum-post-content">
+        <div class="forum-post-meta"><strong>Priya R.</strong> · Unit 2 · 2 hours ago</div>
+        <div class="forum-post-text">Can someone explain the difference between variance and bias in ML? I keep confusing them. 🤔</div>
+        <div class="forum-post-actions">
+          <span class="forum-action" onclick="likePost(this)">👍 12</span>
+          <span class="forum-action">💬 Reply</span>
+        </div>
+      </div>
+    </div>
+    <div class="forum-post">
+      <div class="forum-avatar" style="background:var(--teal)">AM</div>
+      <div class="forum-post-content">
+        <div class="forum-post-meta"><strong>Arjun M.</strong> · Unit 4 · 5 hours ago</div>
+        <div class="forum-post-text">Just completed the K-Means visualization! Really clicked for me how centroids keep moving. Recommend everyone try it step by step 🎯</div>
+        <div class="forum-post-actions">
+          <span class="forum-action" onclick="likePost(this)">👍 24</span>
+          <span class="forum-action">💬 Reply</span>
+        </div>
+      </div>
+    </div>
+    <div class="forum-post">
+      <div class="forum-avatar" style="background:var(--purple)">SN</div>
+      <div class="forum-post-content">
+        <div class="forum-post-meta"><strong>Sneha N.</strong> · Unit 5 · 1 day ago</div>
+        <div class="forum-post-text">The neural network diagram in Unit 5 is super helpful! Has anyone tried implementing the final project with a CNN? I'm getting weird overfitting.</div>
+        <div class="forum-post-actions">
+          <span class="forum-action" onclick="likePost(this)">👍 8</span>
+          <span class="forum-action">💬 Reply</span>
+        </div>
+      </div>
+    </div>
+    <div class="forum-post">
+      <div class="forum-avatar" style="background:var(--coral)">RK</div>
+      <div class="forum-post-content">
+        <div class="forum-post-meta"><strong>Rahul K.</strong> · Unit 1 · 2 days ago</div>
+        <div class="forum-post-text">The healthcare case study really opened my eyes! Didn't realize AI could literally save lives. The DeepMind mammogram paper is fascinating. Link: nature.com/articles/...</div>
+        <div class="forum-post-actions">
+          <span class="forum-action" onclick="likePost(this)">👍 31</span>
+          <span class="forum-action">💬 Reply</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GLOSSARY PAGE -->
+<div class="page fade-in" id="page-glossary">
+  <div class="unit-header">
+    <div class="unit-header-accent" style="background:linear-gradient(90deg,#534ab7,#7f77dd)"></div>
+    <h2>📖 AI/ML Glossary</h2>
+    <p>Quick-reference definitions for every key term in the course. Search to find any concept instantly.</p>
+  </div>
+  <div style="position:relative;margin-bottom:1.5rem">
+    <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-3)">🔍</span>
+    <input id="glossarySearch" type="text" placeholder="Search terms…" style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:10px 16px 10px 40px;font-size:14px;color:var(--text);outline:none">
+  </div>
+  <div style="columns:2 280px;column-gap:1.5rem" id="glossaryContainer">
+    <!-- Unit 1 terms -->
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:0.08em;margin-bottom:4px">UNIT 1</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Artificial Intelligence</div>
+      <div style="font-size:13px;color:var(--text-2)">The simulation of human intelligence by machines — including reasoning, learning, perception, and language understanding.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:0.08em;margin-bottom:4px">UNIT 1</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Machine Learning</div>
+      <div style="font-size:13px;color:var(--text-2)">A subset of AI where systems learn patterns from data automatically, improving performance without being explicitly programmed.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:0.08em;margin-bottom:4px">UNIT 1</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Narrow AI</div>
+      <div style="font-size:13px;color:var(--text-2)">AI designed for a single task. The only form that currently exists — e.g., Siri, image recognizers, chess engines.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:0.08em;margin-bottom:4px">UNIT 1</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">AGI (General AI)</div>
+      <div style="font-size:13px;color:var(--text-2)">Hypothetical AI with human-level general intelligence across any domain — does not yet exist.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:0.08em;margin-bottom:4px">UNIT 1</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">NLP</div>
+      <div style="font-size:13px;color:var(--text-2)">Natural Language Processing — AI that understands, generates, and translates human language (e.g., ChatGPT, Google Translate).</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--accent);letter-spacing:0.08em;margin-bottom:4px">UNIT 1</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Turing Test</div>
+      <div style="font-size:13px;color:var(--text-2)">A test proposed by Alan Turing: if a machine can converse indistinguishably from a human, it can be considered "intelligent."</div>
+    </div>
+    <!-- Unit 2 terms -->
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--purple);letter-spacing:0.08em;margin-bottom:4px">UNIT 2</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Matrix</div>
+      <div style="font-size:13px;color:var(--text-2)">A 2D array of numbers with rows and columns. Datasets are stored as matrices where rows = samples, columns = features.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--purple);letter-spacing:0.08em;margin-bottom:4px">UNIT 2</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Gradient Descent</div>
+      <div style="font-size:13px;color:var(--text-2)">An optimization algorithm that iteratively moves model weights in the direction that reduces the loss function, using the derivative (gradient).</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--purple);letter-spacing:0.08em;margin-bottom:4px">UNIT 2</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Learning Rate (α)</div>
+      <div style="font-size:13px;color:var(--text-2)">A hyperparameter controlling the step size during gradient descent. Too high → overshooting; too low → slow convergence.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--purple);letter-spacing:0.08em;margin-bottom:4px">UNIT 2</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Standard Deviation</div>
+      <div style="font-size:13px;color:var(--text-2)">Measures spread of data around the mean. High σ = data is widely spread; low σ = data is tightly clustered.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--purple);letter-spacing:0.08em;margin-bottom:4px">UNIT 2</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Bayes' Theorem</div>
+      <div style="font-size:13px;color:var(--text-2)">P(A|B) = P(B|A)·P(A)/P(B). Calculates conditional probability — foundation of Naive Bayes classifiers and probabilistic ML.</div>
+    </div>
+    <!-- Unit 3 terms -->
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--teal);letter-spacing:0.08em;margin-bottom:4px">UNIT 3</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Feature Engineering</div>
+      <div style="font-size:13px;color:var(--text-2)">Creating new, more informative input variables from raw data to improve model performance (e.g., "price_per_sqft" from area and price).</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--teal);letter-spacing:0.08em;margin-bottom:4px">UNIT 3</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Normalization</div>
+      <div style="font-size:13px;color:var(--text-2)">Scaling features to a common range (typically 0–1) so no single feature dominates due to its magnitude.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--teal);letter-spacing:0.08em;margin-bottom:4px">UNIT 3</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">One-Hot Encoding</div>
+      <div style="font-size:13px;color:var(--text-2)">Converting a categorical variable into binary (0/1) columns — one per category. "Color: Red" → red=1, green=0, blue=0.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--teal);letter-spacing:0.08em;margin-bottom:4px">UNIT 3</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Outlier</div>
+      <div style="font-size:13px;color:var(--text-2)">A data point that deviates far from other observations. Can skew model training — usually clipped or removed during preprocessing.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--teal);letter-spacing:0.08em;margin-bottom:4px">UNIT 3</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Train/Test Split</div>
+      <div style="font-size:13px;color:var(--text-2)">Dividing data into a training set (to learn from, typically 80%) and test set (to evaluate on, 20%) — prevents overfitting evaluation.</div>
+    </div>
+    <!-- Unit 4 terms -->
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--coral);letter-spacing:0.08em;margin-bottom:4px">UNIT 4</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Supervised Learning</div>
+      <div style="font-size:13px;color:var(--text-2)">ML where models learn from labeled data (input-output pairs). Includes regression (continuous output) and classification (discrete labels).</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--coral);letter-spacing:0.08em;margin-bottom:4px">UNIT 4</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Overfitting</div>
+      <div style="font-size:13px;color:var(--text-2)">When a model learns the training data too well — including noise — and fails to generalize to new, unseen data. High training acc, low test acc.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--coral);letter-spacing:0.08em;margin-bottom:4px">UNIT 4</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Precision vs Recall</div>
+      <div style="font-size:13px;color:var(--text-2)">Precision = accuracy of positive predictions. Recall = completeness of positive detection. Trade-off depending on use case costs.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--coral);letter-spacing:0.08em;margin-bottom:4px">UNIT 4</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Hyperparameter</div>
+      <div style="font-size:13px;color:var(--text-2)">Settings configured before training — like learning rate, K in K-Means, max_depth in Decision Trees. Not learned by the model itself.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--coral);letter-spacing:0.08em;margin-bottom:4px">UNIT 4</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Cross-Validation</div>
+      <div style="font-size:13px;color:var(--text-2)">A technique (e.g., k-fold) that evaluates a model on multiple data splits to get a more reliable performance estimate.</div>
+    </div>
+    <!-- Unit 5 terms -->
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--amber);letter-spacing:0.08em;margin-bottom:4px">UNIT 5</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Activation Function</div>
+      <div style="font-size:13px;color:var(--text-2)">Introduces non-linearity into neural networks. Common: ReLU (max(0,x)), Sigmoid (0–1 range), Softmax (multi-class probabilities).</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--amber);letter-spacing:0.08em;margin-bottom:4px">UNIT 5</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Backpropagation</div>
+      <div style="font-size:13px;color:var(--text-2)">Algorithm that computes the gradient of the loss w.r.t. every weight by applying the chain rule backward through the network layers.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--amber);letter-spacing:0.08em;margin-bottom:4px">UNIT 5</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Transformer</div>
+      <div style="font-size:13px;color:var(--text-2)">A deep learning architecture using self-attention. Powers GPT, BERT, Claude — state-of-the-art for NLP tasks like translation and generation.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--amber);letter-spacing:0.08em;margin-bottom:4px">UNIT 5</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Dropout</div>
+      <div style="font-size:13px;color:var(--text-2)">A regularization technique that randomly disables neurons during training to prevent overfitting. Typical rate: 0.2–0.5.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--amber);letter-spacing:0.08em;margin-bottom:4px">UNIT 5</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Transfer Learning</div>
+      <div style="font-size:13px;color:var(--text-2)">Reusing a pre-trained model (e.g., ResNet trained on ImageNet) and fine-tuning it on a new, smaller dataset. Dramatically reduces training time.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--amber);letter-spacing:0.08em;margin-bottom:4px">UNIT 5</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Epoch</div>
+      <div style="font-size:13px;color:var(--text-2)">One complete pass of the entire training dataset through the neural network. Models typically train for 10–200 epochs depending on complexity.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--green);letter-spacing:0.08em;margin-bottom:4px">GENERAL</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Bias-Variance Tradeoff</div>
+      <div style="font-size:13px;color:var(--text-2)">Bias = error from wrong assumptions (underfitting). Variance = sensitivity to data fluctuations (overfitting). Optimal model minimizes both.</div>
+    </div>
+    <div class="glossary-item card card-sm" style="margin-bottom:1rem;break-inside:avoid">
+      <div style="font-size:11px;font-weight:700;color:var(--green);letter-spacing:0.08em;margin-bottom:4px">GENERAL</div>
+      <div style="font-size:15px;font-weight:700;margin-bottom:4px">Loss Function</div>
+      <div style="font-size:13px;color:var(--text-2)">A mathematical function measuring how wrong a model's predictions are. MSE for regression; Cross-Entropy for classification. Training minimizes this.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CODE PLAYGROUND PAGE -->
+<div class="page fade-in" id="page-playground">
+  <div class="unit-header">
+    <div class="unit-header-accent" style="background:linear-gradient(90deg,#0f6e56,#1d9e75)"></div>
+    <h2>💻 Code Playground</h2>
+    <p>Explore real ML code examples with simulated output. Pick a scenario, read the code, and run it to see results.</p>
+  </div>
+  <div class="card" style="margin-bottom:1.5rem">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem;flex-wrap:wrap">
+      <label style="font-size:13px;font-weight:600;color:var(--text-2)">Choose example:</label>
+      <select id="codeExample" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:14px;color:var(--text);outline:none;flex:1;max-width:320px">
+        <option value="regression">📈 Linear Regression — House Price Prediction</option>
+        <option value="clustering">🔵 K-Means Clustering — Customer Segmentation</option>
+        <option value="neuralnet">🧠 Neural Network — Binary Classifier (Keras)</option>
+        <option value="cleaning">🧹 Data Cleaning — Student Dataset (Pandas)</option>
+      </select>
+      <button class="btn-primary" style="padding:8px 20px;font-size:14px" onclick="runCode()">▶ Run Code</button>
+    </div>
+    <pre id="codeBlock" style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem;font-family:var(--font-mono);font-size:12.5px;line-height:1.7;color:var(--text);overflow-x:auto;white-space:pre-wrap;margin-bottom:1rem"></pre>
+    <div id="codeOutput" style="display:none;background:#0a1628;border-radius:var(--radius-sm);padding:1.25rem;font-family:var(--font-mono);font-size:12.5px;line-height:1.7;color:#7dd3a8;white-space:pre-wrap;overflow-x:auto"></div>
+  </div>
+
+  <!-- Algorithm Walkthrough -->
+  <h3 style="font-family:var(--font-heading);font-size:1rem;margin-bottom:1rem">🎬 Step-by-Step Algorithm Walkthroughs</h3>
+  <div class="grid grid-2">
+    <div class="card">
+      <h4 style="font-size:14px;font-weight:700;margin-bottom:12px">Linear Regression — Training Steps</h4>
+      <div id="lrSteps">
+        <div class="algo-step active" style="display:flex;gap:10px;margin-bottom:8px;padding:8px;border-radius:6px;background:var(--accent-light);border:1px solid var(--accent)">
+          <div style="width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div>
+          <div><div style="font-size:13px;font-weight:600">Initialize weights randomly</div><div style="font-size:12px;color:var(--text-2)">w = [0.1, -0.2, 0.3], b = 0</div></div>
+        </div>
+        <div class="algo-step" style="display:flex;gap:10px;margin-bottom:8px;padding:8px;border-radius:6px;background:var(--surface2)">
+          <div style="width:22px;height:22px;border-radius:50%;background:var(--surface2);border:2px solid var(--border-strong);color:var(--text-3);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div>
+          <div><div style="font-size:13px;font-weight:600">Forward pass (predict)</div><div style="font-size:12px;color:var(--text-2)">ŷ = w·X + b → [45, 38, 62…]</div></div>
+        </div>
+        <div class="algo-step" style="display:flex;gap:10px;margin-bottom:8px;padding:8px;border-radius:6px;background:var(--surface2)">
+          <div style="width:22px;height:22px;border-radius:50%;background:var(--surface2);border:2px solid var(--border-strong);color:var(--text-3);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div>
+          <div><div style="font-size:13px;font-weight:600">Compute loss (MSE)</div><div style="font-size:12px;color:var(--text-2)">L = mean((y - ŷ)²) = 142.3</div></div>
+        </div>
+        <div class="algo-step" style="display:flex;gap:10px;margin-bottom:8px;padding:8px;border-radius:6px;background:var(--surface2)">
+          <div style="width:22px;height:22px;border-radius:50%;background:var(--surface2);border:2px solid var(--border-strong);color:var(--text-3);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">4</div>
+          <div><div style="font-size:13px;font-weight:600">Compute gradients</div><div style="font-size:12px;color:var(--text-2)">∂L/∂w = [-0.8, 1.2, -0.3]</div></div>
+        </div>
+        <div class="algo-step" style="display:flex;gap:10px;margin-bottom:8px;padding:8px;border-radius:6px;background:var(--surface2)">
+          <div style="width:22px;height:22px;border-radius:50%;background:var(--surface2);border:2px solid var(--border-strong);color:var(--text-3);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">5</div>
+          <div><div style="font-size:13px;font-weight:600">Update weights</div><div style="font-size:12px;color:var(--text-2)">w = w - 0.01 × ∂L/∂w</div></div>
+        </div>
+        <div class="algo-step" style="display:flex;gap:10px;padding:8px;border-radius:6px;background:var(--surface2)">
+          <div style="width:22px;height:22px;border-radius:50%;background:var(--surface2);border:2px solid var(--border-strong);color:var(--text-3);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">6</div>
+          <div><div style="font-size:13px;font-weight:600">Repeat 1000 epochs</div><div style="font-size:12px;color:var(--text-2)">Final loss: 2.1 → R² = 0.98 ✓</div></div>
+        </div>
+      </div>
+      <button class="btn-ghost" style="margin-top:12px;font-size:13px;padding:6px 14px;width:100%" onclick="animateLRSteps()">▶ Animate Steps</button>
+    </div>
+
+    <div class="card">
+      <h4 style="font-size:14px;font-weight:700;margin-bottom:12px">Bubble Sort as an ML Analogy</h4>
+      <p style="font-size:12px;color:var(--text-2);margin-bottom:10px">Watch how iterative improvement (like gradient descent) sorts data step by step:</p>
+      <div style="background:var(--surface2);border-radius:8px;padding:12px;margin-bottom:10px">
+        <div class="algo-row" id="sortDisplay">
+          <div class="algo-box">64</div><div class="algo-box">34</div><div class="algo-box">25</div><div class="algo-box">12</div><div class="algo-box">22</div><div class="algo-box">11</div><div class="algo-box">90</div>
+        </div>
+        <div style="font-size:11px;color:var(--text-3);margin-top:6px" id="sortStatus">Click "Next Step" to begin</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn-ghost" style="font-size:12px;padding:6px 12px" onclick="sortStep()">▶ Next Step</button>
+        <button class="btn-ghost" style="font-size:12px;padding:6px 12px" onclick="sortReset()">↺ Reset</button>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:4px"><div style="width:10px;height:10px;border-radius:2px;background:var(--amber-light);border:1px solid var(--amber)"></div><span style="font-size:11px;color:var(--text-3)">Comparing</span></div>
+        <div style="display:flex;align-items:center;gap:4px"><div style="width:10px;height:10px;border-radius:2px;background:var(--teal-light);border:1px solid var(--teal)"></div><span style="font-size:11px;color:var(--text-3)">Sorted</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gradient Descent Interactive -->
+  <div class="card" style="margin-top:1.5rem">
+    <h4 style="font-size:14px;font-weight:700;margin-bottom:8px">📉 Gradient Descent Simulator</h4>
+    <p style="font-size:13px;color:var(--text-2);margin-bottom:1rem">Adjust the learning rate and watch how the model converges to minimum loss:</p>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:1rem;flex-wrap:wrap">
+      <label style="font-size:13px;color:var(--text-2)">Learning Rate α:</label>
+      <input type="range" min="1" max="10" value="3" id="lrSlider" oninput="updateGD()" style="flex:1;max-width:200px">
+      <span style="font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--accent)" id="lrVal">0.03</span>
+      <span style="font-size:12px;color:var(--text-3)" id="lrDesc">Good — balanced convergence</span>
+    </div>
+    <canvas id="gdCanvas" width="600" height="180" style="width:100%;max-width:600px;border-radius:8px;background:var(--surface2)"></canvas>
+    <div style="display:flex;gap:1.5rem;margin-top:10px;flex-wrap:wrap">
+      <div><span style="font-size:12px;color:var(--text-3)">Final Loss: </span><span style="font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--teal)" id="gdLoss">0.00</span></div>
+      <div><span style="font-size:12px;color:var(--text-3)">Epochs to converge: </span><span style="font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--accent)" id="gdEpochs">—</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ROADMAP PAGE -->
+<div class="page fade-in" id="page-roadmap">
+  <div class="unit-header">
+    <div class="unit-header-accent" style="background:linear-gradient(90deg,var(--teal),var(--accent))"></div>
+    <h2>🗺️ Learning Roadmap</h2>
+    <p>Your visual progress through the AIML Academy curriculum. Blue = completed, outlined = upcoming.</p>
+  </div>
+  <div class="card" style="margin-bottom:1.5rem;overflow:hidden">
+    <canvas id="roadmapCanvas" width="750" height="160" style="width:100%;border-radius:8px"></canvas>
+  </div>
+  <div class="grid grid-2">
+    <div class="card">
+      <h4 style="font-family:var(--font-heading);font-size:1rem;margin-bottom:1rem">🎯 Your Milestones</h4>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--teal-light);border-radius:8px;border:1px solid var(--teal)">
+          <span style="font-size:18px">✅</span>
+          <div><div style="font-size:13px;font-weight:600;color:var(--teal)">Unit 1 Complete</div><div style="font-size:11px;color:var(--text-3)">Earned 50 XP · Quiz passed</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--accent-light);border-radius:8px;border:1px solid var(--accent)">
+          <span style="font-size:18px">🔄</span>
+          <div><div style="font-size:13px;font-weight:600;color:var(--accent)">Unit 2 In Progress</div><div style="font-size:11px;color:var(--text-3)">30% done · 2 topics remaining</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--surface2);border-radius:8px">
+          <span style="font-size:18px">🔒</span>
+          <div><div style="font-size:13px;font-weight:600;color:var(--text-3)">Unit 3 Locked</div><div style="font-size:11px;color:var(--text-3)">Complete Unit 2 to unlock</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--surface2);border-radius:8px">
+          <span style="font-size:18px">🔒</span>
+          <div><div style="font-size:13px;font-weight:600;color:var(--text-3)">Units 4 & 5 Locked</div><div style="font-size:11px;color:var(--text-3)">Complete earlier units first</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--surface2);border-radius:8px">
+          <span style="font-size:18px">🏆</span>
+          <div><div style="font-size:13px;font-weight:600;color:var(--text-3)">Capstone Project</div><div style="font-size:11px;color:var(--text-3)">Unlock after all 5 units</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h4 style="font-family:var(--font-heading);font-size:1rem;margin-bottom:1rem">📅 Suggested Weekly Schedule</h4>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div style="background:var(--accent-light);border-radius:6px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:13px;font-weight:600;color:var(--accent)">Week 1–2</span>
+          <span style="font-size:12px;color:var(--text-2)">Units 1 + begin 2</span>
+        </div>
+        <div style="background:var(--purple-light);border-radius:6px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:13px;font-weight:600;color:var(--purple)">Week 3–4</span>
+          <span style="font-size:12px;color:var(--text-2)">Complete Unit 2 + 3</span>
+        </div>
+        <div style="background:var(--teal-light);border-radius:6px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:13px;font-weight:600;color:var(--teal)">Week 5–6</span>
+          <span style="font-size:12px;color:var(--text-2)">Unit 4 — ML Algorithms</span>
+        </div>
+        <div style="background:var(--amber-light);border-radius:6px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:13px;font-weight:600;color:var(--amber)">Week 7–8</span>
+          <span style="font-size:12px;color:var(--text-2)">Unit 5 — Deep Learning</span>
+        </div>
+        <div style="background:var(--green-light);border-radius:6px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:13px;font-weight:600;color:var(--green)">Week 9–10</span>
+          <span style="font-size:12px;color:var(--text-2)">Final Project + Certificate 🏆</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LEADERBOARD PAGE -->
+<div class="page fade-in" id="page-leaderboard">
+  <div class="unit-header">
+    <div class="unit-header-accent" style="background:linear-gradient(90deg,#854f0b,#ef9f27)"></div>
+    <h2>🏆 Leaderboard</h2>
+    <p>See how you rank against fellow learners. Earn XP by completing topics, quizzes, and the final project.</p>
+  </div>
+  <div class="grid grid-3" style="margin-bottom:1.5rem">
+    <div class="stat-card"><div class="stat-num" style="color:var(--amber)">2,847</div><div class="stat-label">Total Students</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--accent)">#9</div><div class="stat-label">Your Rank</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--teal)">240</div><div class="stat-label">Your XP</div></div>
+  </div>
+  <div class="grid grid-2">
+    <div class="card">
+      <h4 style="font-family:var(--font-heading);font-size:1rem;margin-bottom:1rem">🥇 Top Learners This Week</h4>
+      <div id="leaderboardList"></div>
+    </div>
+    <div class="card">
+      <h4 style="font-family:var(--font-heading);font-size:1rem;margin-bottom:1rem">⭐ How to Earn XP</h4>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--surface2);border-radius:6px">
+          <span style="font-size:13px">📖 Complete a topic note</span>
+          <span style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--teal)">+10 XP</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--surface2);border-radius:6px">
+          <span style="font-size:13px">▶ Watch a video lecture</span>
+          <span style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--teal)">+15 XP</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--surface2);border-radius:6px">
+          <span style="font-size:13px">✏️ Pass a quiz</span>
+          <span style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--accent)">+50 XP</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--surface2);border-radius:6px">
+          <span style="font-size:13px">💬 Post in forum</span>
+          <span style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--teal)">+5 XP</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--surface2);border-radius:6px">
+          <span style="font-size:13px">📥 Download a resource</span>
+          <span style="font-family:var(--font-mono);font-size:12px;font-weight:600;color:var(--teal)">+5 XP</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--amber-light);border-radius:6px;border:1px solid var(--amber)">
+          <span style="font-size:13px;font-weight:600">🚀 Submit Final Project</span>
+          <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--amber)">+500 XP</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--green-light);border-radius:6px;border:1px solid var(--green)">
+          <span style="font-size:13px;font-weight:600">🔥 7-Day Streak Bonus</span>
+          <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--green)">+100 XP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CERTIFICATE PAGE -->
+<div class="page fade-in" id="page-certificate">
+  <div class="unit-header">
+    <div class="unit-header-accent" style="background:linear-gradient(90deg,#3b6d11,#639922)"></div>
+    <h2>🎓 Certificate of Completion</h2>
+    <p>Earn your AIML Academy certificate by completing all 5 units and the final capstone project.</p>
+  </div>
+  <div class="grid grid-2" style="margin-bottom:1.5rem">
+    <div>
+      <!-- Certificate Preview -->
+      <div style="background:linear-gradient(135deg,#0a1628 0%,#1a3a6e 50%,#0a1628 100%);border-radius:var(--radius-lg);padding:2.5rem;position:relative;overflow:hidden;border:2px solid #378add44">
+        <div style="position:absolute;top:0;right:0;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(55,138,221,0.15),transparent);transform:translate(50px,-50px)"></div>
+        <div style="position:absolute;bottom:0;left:0;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(29,158,117,0.12),transparent);transform:translate(-40px,40px)"></div>
+        <div style="text-align:center;position:relative;z-index:1">
+          <div style="font-size:32px;margin-bottom:8px">🏅</div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:0.15em;color:#7dd3fc;margin-bottom:6px">AIML ACADEMY</div>
+          <div style="font-size:14px;font-weight:400;color:rgba(255,255,255,0.7);margin-bottom:16px">Certificate of Completion</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:8px">This certifies that</div>
+          <div style="font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:#fff;margin-bottom:8px" id="certName">Your Name</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.6);margin-bottom:16px;max-width:280px;margin-left:auto;margin-right:auto">has successfully completed the Artificial Intelligence & Machine Learning course covering all 5 units and the capstone project</div>
+          <div style="display:flex;justify-content:space-around;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.1)">
+            <div><div style="font-size:10px;color:rgba(255,255,255,0.4);margin-bottom:4px">Issued</div><div style="font-size:12px;color:rgba(255,255,255,0.7)" id="certDate">—</div></div>
+            <div><div style="font-size:10px;color:rgba(255,255,255,0.4);margin-bottom:4px">Duration</div><div style="font-size:12px;color:rgba(255,255,255,0.7)">10 weeks</div></div>
+            <div><div style="font-size:10px;color:rgba(255,255,255,0.4);margin-bottom:4px">ID</div><div style="font-size:12px;color:rgba(255,255,255,0.7)" id="certId">—</div></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="btn-primary" style="flex:1;justify-content:center;font-size:13px" onclick="generateCert()">🎓 Generate Certificate</button>
+        <button class="btn-ghost" style="font-size:13px;padding:8px 14px" onclick="showNotification('📋 Certificate link copied!')">🔗 Share</button>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:1rem">
+        <h4 style="font-size:14px;font-weight:700;margin-bottom:12px">📋 Completion Checklist</h4>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:6px;background:var(--teal-light)">
+            <span style="color:var(--teal);font-weight:700">✓</span><span style="font-size:13px">Unit 1: Introduction to AI & ML</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:6px;background:var(--teal-light)">
+            <span style="color:var(--teal);font-weight:700">✓</span><span style="font-size:13px">Unit 2: Mathematics for AI/ML (30%)</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:6px;background:var(--surface2)">
+            <span style="color:var(--text-3)">○</span><span style="font-size:13px;color:var(--text-3)">Unit 3: Data Handling & Preprocessing</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:6px;background:var(--surface2)">
+            <span style="color:var(--text-3)">○</span><span style="font-size:13px;color:var(--text-3)">Unit 4: Machine Learning Algorithms</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:6px;background:var(--surface2)">
+            <span style="color:var(--text-3)">○</span><span style="font-size:13px;color:var(--text-3)">Unit 5: Deep Learning & AI Applications</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:8px;border-radius:6px;background:var(--surface2)">
+            <span style="color:var(--text-3)">○</span><span style="font-size:13px;color:var(--text-3)">Final Capstone Project Submitted</span>
+          </div>
+        </div>
+        <div style="margin-top:12px">
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-3);margin-bottom:6px">
+            <span>Overall Progress</span><span style="font-family:var(--font-mono)">18%</span>
+          </div>
+          <div class="progress-bar" style="height:8px"><div class="progress-fill" style="width:18%;background:linear-gradient(90deg,var(--accent),var(--teal))"></div></div>
+        </div>
+      </div>
+      <div class="card" style="background:var(--amber-light);border-color:var(--amber)">
+        <h4 style="font-size:13px;font-weight:700;color:var(--amber);margin-bottom:6px">🏆 Certificate Benefits</h4>
+        <div class="key-point"><span style="font-size:13px">Shareable on LinkedIn and resume</span></div>
+        <div class="key-point"><span style="font-size:13px">Unique verification ID for employers</span></div>
+        <div class="key-point"><span style="font-size:13px">Recognized by 50+ partner companies</span></div>
+        <div class="key-point"><span style="font-size:13px">Digital badge for your portfolio</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<!-- Extra CSS for new features -->
+<style>
+.algo-step { transition: background 0.3s, border 0.3s; }
+</style>
+
+<script>
+// --- BUBBLE SORT VISUALIZER ---
+let sortArr = [64,34,25,12,22,11,90];
+let sortI = 0, sortJ = 0, sortDone = false;
+
+function renderSort(comparing=[]) {
+  const display = document.getElementById('sortDisplay');
+  if (!display) return;
+  display.innerHTML = sortArr.map((v,i) => {
+    let cls = 'algo-box';
+    if (sortDone || i > sortArr.length - 1 - sortI) cls += ' sorted';
+    else if (comparing.includes(i)) cls += ' comparing';
+    return `<div class="${cls}">${v}</div>`;
+  }).join('');
+}
+
+function sortStep() {
+  if (sortDone) { sortReset(); return; }
+  const status = document.getElementById('sortStatus');
+  if (sortJ < sortArr.length - 1 - sortI) {
+    renderSort([sortJ, sortJ+1]);
+    if (sortArr[sortJ] > sortArr[sortJ+1]) {
+      [sortArr[sortJ], sortArr[sortJ+1]] = [sortArr[sortJ+1], sortArr[sortJ]];
+      if (status) status.textContent = `Swapped ${sortArr[sortJ+1]} and ${sortArr[sortJ]} (pass ${sortI+1})`;
+    } else {
+      if (status) status.textContent = `No swap needed at position ${sortJ} (pass ${sortI+1})`;
+    }
+    sortJ++;
+  } else {
+    sortI++;
+    sortJ = 0;
+    if (sortI >= sortArr.length - 1) {
+      sortDone = true;
+      renderSort([]);
+      if (status) status.textContent = '✓ Array sorted! (like model converging to minimum loss)';
+      return;
+    }
+  }
+  renderSort([sortJ, sortJ+1]);
+}
+
+function sortReset() {
+  sortArr = [64,34,25,12,22,11,90];
+  sortI = 0; sortJ = 0; sortDone = false;
+  renderSort([]);
+  const status = document.getElementById('sortStatus');
+  if (status) status.textContent = 'Click "Next Step" to begin';
+}
+
+// --- LR STEPS ANIMATOR ---
+function animateLRSteps() {
+  const steps = document.querySelectorAll('#lrSteps .algo-step');
+  let i = 0;
+  steps.forEach(s => {
+    s.style.background = 'var(--surface2)';
+    s.style.border = '';
+    s.querySelector('div:first-child').style.background = 'var(--surface2)';
+    s.querySelector('div:first-child').style.border = '2px solid var(--border-strong)';
+    s.querySelector('div:first-child').style.color = 'var(--text-3)';
+  });
+  const interval = setInterval(() => {
+    if (i > 0) {
+      steps[i-1].style.background = 'var(--teal-light)';
+      steps[i-1].style.border = '1px solid var(--teal)';
+    }
+    if (i < steps.length) {
+      steps[i].style.background = 'var(--accent-light)';
+      steps[i].style.border = '1px solid var(--accent)';
+      const dot = steps[i].querySelector('div:first-child');
+      dot.style.background = 'var(--accent)';
+      dot.style.color = '#fff';
+      dot.style.border = 'none';
+      i++;
+    } else {
+      clearInterval(interval);
+      showNotification('✓ Training complete — model converged!');
+    }
+  }, 700);
+}
+
+// --- GRADIENT DESCENT CANVAS ---
+function updateGD() {
+  const slider = document.getElementById('lrSlider');
+  const lrVal = document.getElementById('lrVal');
+  const lrDesc = document.getElementById('lrDesc');
+  if (!slider) return;
+  const alpha = slider.value / 100;
+  lrVal.textContent = alpha.toFixed(2);
+  const descs = {
+    1: 'Too slow — many epochs needed',
+    2: 'Slow but stable convergence',
+    3: 'Good — balanced convergence',
+    4: 'Good — slightly fast',
+    5: 'Fast convergence',
+    6: 'Fast but may oscillate',
+    7: 'Risk of oscillation',
+    8: '⚠️ High risk of overshooting',
+    9: '⚠️ Very likely to diverge',
+    10: '❌ Too high — will diverge'
+  };
+  lrDesc.textContent = descs[slider.value] || '';
+  drawGD(parseFloat(alpha));
+}
+
+function drawGD(alpha) {
+  const canvas = document.getElementById('gdCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  // Draw loss curve (parabola)
+  ctx.beginPath();
+  for (let x=0; x<W; x++) {
+    const t = (x/W)*10 - 5;
+    const y = H - 20 - (H-40)*(1 - (t*t)/25);
+    if (x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  }
+  ctx.strokeStyle = '#378add44';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Simulate gradient descent path
+  let w = -4.5;
+  const points = [{w, loss: w*w}];
+  const lr = alpha * 8;
+  let epochs = 0;
+  for (let i=0; i<60; i++) {
+    const grad = 2*w;
+    w = w - lr*grad;
+    epochs++;
+    points.push({w: Math.max(-5, Math.min(5,w)), loss: w*w});
+    if (Math.abs(w) < 0.05) break;
+  }
+
+  // Draw points
+  points.forEach((p, i) => {
+    const x = (p.w+5)/10*W;
+    const y = H - 20 - (H-40)*(1 - (p.w*p.w)/25);
+    if (i===0) return;
+    ctx.beginPath();
+    ctx.arc(x, Math.max(20, Math.min(H-20,y)), i===points.length-1?6:3, 0, Math.PI*2);
+    ctx.fillStyle = i===points.length-1 ? '#1d9e75' : '#185fa5';
+    ctx.fill();
+  });
+
+  const finalLoss = points[points.length-1].loss;
+  document.getElementById('gdLoss').textContent = finalLoss.toFixed(4);
+  document.getElementById('gdEpochs').textContent = epochs;
+  if (alpha > 0.07) {
+    document.getElementById('gdLoss').textContent = 'Diverged ∞';
+    document.getElementById('gdLoss').style.color = 'var(--coral)';
+  } else {
+    document.getElementById('gdLoss').style.color = 'var(--teal)';
+  }
+}
+
+// --- CERT GENERATOR ---
+function generateCert() {
+  const nameEl = document.getElementById('certName');
+  const dateEl = document.getElementById('certDate');
+  const idEl = document.getElementById('certId');
+  const name = currentUser ? currentUser.name : prompt('Enter your name for the certificate:') || 'Learner';
+  nameEl.textContent = name;
+  dateEl.textContent = new Date().toLocaleDateString('en-IN', {day:'numeric',month:'long',year:'numeric'});
+  idEl.textContent = 'AIML-' + Math.random().toString(36).substr(2,8).toUpperCase();
+  showNotification('🎓 Certificate generated for ' + name.split(' ')[0] + '!');
+}
+</script>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 id="modalTitle">Welcome Back</h3>
+    <p id="modalSubtitle">Log in to track your progress</p>
+    <div class="modal-tabs">
+      <div class="modal-tab active" id="tab-login" onclick="switchModalTab('login')">Log in</div>
+      <div class="modal-tab" id="tab-signup" onclick="switchModalTab('signup')">Sign up</div>
+    </div>
+    <div id="loginForm">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="loginEmail" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" id="loginPassword" placeholder="••••••••">
+      </div>
+      <button class="btn-full primary" onclick="doLogin()">Log in</button>
+    </div>
+    <div id="signupForm" style="display:none">
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-input" id="signupName" placeholder="Aarav Sharma">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="signupEmail" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" id="signupPassword" placeholder="••••••••">
+      </div>
+      <button class="btn-full primary" onclick="doSignup()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="videoModal">
+  <div class="modal" style="max-width:560px">
+    <button class="modal-close" onclick="document.getElementById('videoModal').classList.remove('active')">✕</button>
+    <h3 id="videoModalTitle">Video Lecture</h3>
+    <div style="background:linear-gradient(135deg,#0a1628,#1a3a6e);border-radius:var(--radius);padding:3rem;text-align:center;margin:1rem 0">
+      <div style="font-size:48px;margin-bottom:12px">▶</div>
+      <div style="color:rgba(255,255,255,0.7);font-size:13px" id="videoModalDur">Duration: --:--</div>
+      <div style="color:rgba(255,255,255,0.5);font-size:11px;margin-top:8px">Video playback simulated in demo</div>
+    </div>
+    <button class="btn-full primary" onclick="document.getElementById('videoModal').classList.remove('active')">Close</button>
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notification" id="notification">
+  <span class="notification-icon" id="notifIcon">✓</span>
+  <span id="notifText">Action completed</span>
+</div>
+
+<script>
+// --- STATE ---
+let currentUser = null;
+let quizAnswers = {};
+let kmeansStep_n = 0;
+
+// --- NAVIGATION ---
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+  const page = document.getElementById('page-' + id);
+  if (page) { page.classList.add('active'); page.classList.add('fade-in'); }
+  const nav = document.getElementById('nav-' + id);
+  if (nav) nav.classList.add('active');
+  // Close sidebar on mobile
+  if (window.innerWidth < 900) document.getElementById('sidebar').classList.remove('open');
+  // Draw canvas if needed
+  if (id === 'unit4') setTimeout(drawKmeans, 100);
+  if (id === 'unit4') setTimeout(drawDecisionBoundary, 100);
+  if (id === 'roadmap') setTimeout(renderRoadmap, 100);
+  if (id === 'playground') { setTimeout(() => { startCodePlayground(); updateGD(); renderSort([]); }, 100); }
+  if (id === 'leaderboard') setTimeout(renderLeaderboard, 100);
+  window.scrollTo(0, 0);
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// --- TABS ---
+function switchTab(unit, tab) {
+  const prefix = unit + '-';
+  document.querySelectorAll(`[id^="${prefix}"]`).forEach(el => {
+    if (el.classList.contains('tab-content')) el.classList.remove('active');
+  });
+  const target = document.getElementById(prefix + tab);
+  if (target) target.classList.add('active');
+  // Update tab buttons
+  const header = target ? target.closest('.page') : null;
+  if (header) {
+    header.querySelectorAll('.unit-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.textContent.toLowerCase().includes(tab) || (tab==='notes' && btn.textContent.includes('Notes')) || (tab==='visuals' && btn.textContent.includes('Visualiz')) || (tab==='visuals' && btn.textContent.includes('Neural')));
+    });
+  }
+  if (unit === 'u4' && tab === 'visuals') { setTimeout(drawKmeans, 100); setTimeout(drawDecisionBoundary, 100); }
+}
+
+// --- TOPIC ACCORDION ---
+function toggleTopic(id) {
+  const body = document.getElementById('body-' + id);
+  const chevron = document.getElementById('chevron-' + id);
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chevron.classList.toggle('open', !isOpen);
+}
+
+// --- THEME ---
+function toggleTheme() {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeBtn').textContent = isDark ? '🌙' : '☀️';
+}
+
+// --- QUIZ ---
+function answerQuiz(qId, el, isCorrect) {
+  const container = el.closest('.quiz-card');
+  if (container.dataset.answered) return;
+  container.dataset.answered = 'true';
+  container.dataset.correct = isCorrect ? '1' : '0';
+  el.classList.add(isCorrect ? 'correct' : 'wrong');
+  el.querySelector('.quiz-option-radio').innerHTML = isCorrect ? '✓' : '✕';
+  const fb = document.getElementById('fb-' + qId);
+  if (fb) {
+    fb.classList.add('show');
+    if (!isCorrect) { fb.classList.remove('right'); fb.classList.add('wrong'); fb.textContent = '✕ Not quite. ' + (fb.textContent.replace('✓ Correct! ', '')); }
+  }
+}
+
+function submitQuiz(unit) {
+  const container = document.getElementById('quiz-' + unit + '-container');
+  const scoreEl = document.getElementById('score-' + unit);
+  const cards = container.querySelectorAll('.quiz-card');
+  let correct = 0, total = cards.length;
+  cards.forEach(c => { if (c.dataset.correct === '1') correct++; });
+  document.getElementById('score-num-' + unit).textContent = correct + '/' + total;
+  container.style.display = 'none';
+  scoreEl.style.display = 'block';
+  showNotification('🎉 Quiz submitted! Score: ' + correct + '/' + total);
+}
+
+// --- SEARCH ---
+const searchData = [
+  {title:'What is AI?', unit:'Unit 1', color:'badge-blue', page:'unit1'},
+  {title:'Types of AI (Narrow, General, Super)', unit:'Unit 1', color:'badge-blue', page:'unit1'},
+  {title:'AI in Healthcare', unit:'Unit 1', color:'badge-blue', page:'unit1'},
+  {title:'Recommendation Systems', unit:'Unit 1', color:'badge-blue', page:'unit1'},
+  {title:'Spam Detection', unit:'Unit 1', color:'badge-blue', page:'unit1'},
+  {title:'Linear Algebra & Vectors', unit:'Unit 2', color:'badge-purple', page:'unit2'},
+  {title:'Probability & Statistics', unit:'Unit 2', color:'badge-purple', page:'unit2'},
+  {title:'Gradient Descent', unit:'Unit 2', color:'badge-purple', page:'unit2'},
+  {title:'Bayes Theorem', unit:'Unit 2', color:'badge-purple', page:'unit2'},
+  {title:'Data Cleaning with Pandas', unit:'Unit 3', color:'badge-teal', page:'unit3'},
+  {title:'Feature Engineering', unit:'Unit 3', color:'badge-teal', page:'unit3'},
+  {title:'One-hot Encoding', unit:'Unit 3', color:'badge-teal', page:'unit3'},
+  {title:'Data Visualization', unit:'Unit 3', color:'badge-teal', page:'unit3'},
+  {title:'Linear Regression', unit:'Unit 4', color:'badge-coral', page:'unit4'},
+  {title:'Logistic Regression', unit:'Unit 4', color:'badge-coral', page:'unit4'},
+  {title:'K-Means Clustering', unit:'Unit 4', color:'badge-coral', page:'unit4'},
+  {title:'Model Evaluation (Precision, Recall, F1)', unit:'Unit 4', color:'badge-coral', page:'unit4'},
+  {title:'Neural Networks', unit:'Unit 5', color:'badge-amber', page:'unit5'},
+  {title:'CNN — Convolutional Neural Networks', unit:'Unit 5', color:'badge-amber', page:'unit5'},
+  {title:'RNN & LSTM', unit:'Unit 5', color:'badge-amber', page:'unit5'},
+  {title:'Transformers & ChatGPT', unit:'Unit 5', color:'badge-amber', page:'unit5'},
+  {title:'Self-Driving Cars AI', unit:'Unit 5', color:'badge-amber', page:'unit5'},
+  {title:'TensorFlow & PyTorch', unit:'Unit 5', color:'badge-amber', page:'unit5'},
+  {title:'Final Capstone Project', unit:'Capstone', color:'badge-green', page:'project'},
+];
+
+function handleSearch(q) {
+  if (!q.trim()) { hideSearchResults(); return; }
+  const results = searchData.filter(d => d.title.toLowerCase().includes(q.toLowerCase())).slice(0, 6);
+  const el = document.getElementById('searchResults');
+  el.innerHTML = results.map(r => `
+    <div class="search-result-item" onclick="showPage('${r.page}');document.getElementById('searchInput').value='';hideSearchResults()">
+      <span class="search-result-badge badge ${r.color}">${r.unit}</span>
+      <span>${r.title}</span>
+    </div>
+  `).join('') || '<div class="search-result-item"><span style="color:var(--text-3)">No results found</span></div>';
+  el.classList.add('active');
+}
+function showSearchResults() { if (document.getElementById('searchInput').value) handleSearch(document.getElementById('searchInput').value); }
+function hideSearchResults() { document.getElementById('searchResults').classList.remove('active'); }
+
+// --- MODAL ---
+function openModal(type) {
+  document.getElementById('authModal').classList.add('active');
+  switchModalTab(type);
+}
+function closeModal() { document.getElementById('authModal').classList.remove('active'); }
+function switchModalTab(tab) {
+  document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+  document.getElementById('signupForm').style.display = tab === 'signup' ? 'block' : 'none';
+  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+  document.getElementById('modalTitle').textContent = tab === 'login' ? 'Welcome Back' : 'Join AIML Academy';
+  document.getElementById('modalSubtitle').textContent = tab === 'login' ? 'Log in to track your progress' : 'Create a free account today';
+}
+
+function doLogin() {
+  const email = document.getElementById('loginEmail').value;
+  const pass = document.getElementById('loginPassword').value;
+  if (!email || !pass) { showNotification('⚠️ Please fill in all fields'); return; }
+  const name = email.split('@')[0];
+  loginUser(name, email);
+}
+function doSignup() {
+  const name = document.getElementById('signupName').value;
+  const email = document.getElementById('signupEmail').value;
+  const pass = document.getElementById('signupPassword').value;
+  if (!name || !email || !pass) { showNotification('⚠️ Please fill in all fields'); return; }
+  loginUser(name, email);
+}
+function loginUser(name, email) {
+  currentUser = { name, email };
+  document.getElementById('userDisplay').style.display = 'flex';
+  document.getElementById('userAvatarNav').textContent = name.slice(0,2).toUpperCase();
+  document.getElementById('userNameNav').textContent = name.split(' ')[0];
+  document.getElementById('loginBtn').style.display = 'none';
+  document.getElementById('signupBtn').style.display = 'none';
+  closeModal();
+  showNotification('👋 Welcome, ' + name.split(' ')[0] + '!');
+}
+
+// --- VIDEO ---
+function playVideo(title, dur) {
+  document.getElementById('videoModalTitle').textContent = title;
+  document.getElementById('videoModalDur').textContent = 'Duration: ' + dur;
+  document.getElementById('videoModal').classList.add('active');
+}
+
+// --- RESOURCES ---
+function downloadResource(name) {
+  showNotification('📥 Downloading ' + name + '…');
+}
+
+// --- NOTIFICATION ---
+function showNotification(msg) {
+  const el = document.getElementById('notification');
+  document.getElementById('notifText').textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+// --- FORUM ---
+function addForumPost() {
+  const input = document.getElementById('newPostInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const name = currentUser ? currentUser.name : 'Anonymous';
+  const initials = name.slice(0,2).toUpperCase();
+  const colors = ['var(--accent)','var(--teal)','var(--purple)','var(--coral)','var(--amber)'];
+  const color = colors[Math.floor(Math.random()*colors.length)];
+  const post = document.createElement('div');
+  post.className = 'forum-post fade-in';
+  post.innerHTML = `
+    <div class="forum-avatar" style="background:${color}">${initials}</div>
+    <div class="forum-post-content">
+      <div class="forum-post-meta"><strong>${name}</strong> · Just now</div>
+      <div class="forum-post-text">${text}</div>
+      <div class="forum-post-actions">
+        <span class="forum-action" onclick="likePost(this)">👍 0</span>
+        <span class="forum-action">💬 Reply</span>
+      </div>
+    </div>`;
+  document.getElementById('forumPosts').prepend(post);
+  input.value = '';
+  showNotification('💬 Post published!');
+}
+
+function likePost(el) {
+  const num = parseInt(el.textContent.replace('👍 ','')) + 1;
+  el.textContent = '👍 ' + num;
+}
+
+// --- CANVAS VISUALIZATIONS ---
+function getColor(varName) {
+  return getComputedStyle(document.documentElement).getPropertyValue(varName).trim() || '#888';
+}
+
+// K-Means
+const kData = [];
+const kCentroids = [];
+let kColors = ['#185fa5','#993c1d','#0f6e56'];
+let kAssignments = [];
+let kStep = 0;
+
+function initKmeans() {
+  kData.length = 0; kCentroids.length = 0; kAssignments.length = 0; kStep = 0;
+  for(let i=0;i<30;i++) {
+    const g = Math.floor(Math.random()*3);
+    kData.push({x: 60+g*120+Math.random()*80-40, y: 40+Math.random()*120, g});
+  }
+  kCentroids.push({x:80,y:80},{x:200,y:130},{x:350,y:70});
+  drawKmeans();
+}
+
+function drawKmeans() {
+  const canvas = document.getElementById('kmeansCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if (kData.length === 0) initKmeans();
+  // Draw points
+  kData.forEach((p,i) => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 5, 0, Math.PI*2);
+    ctx.fillStyle = kAssignments[i] !== undefined ? kColors[kAssignments[i]] + '99' : '#88888855';
+    ctx.strokeStyle = kAssignments[i] !== undefined ? kColors[kAssignments[i]] : '#888';
+    ctx.lineWidth = 1.5;
+    ctx.fill(); ctx.stroke();
+  });
+  // Draw centroids
+  kCentroids.forEach((c,i) => {
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, 10, 0, Math.PI*2);
+    ctx.fillStyle = kColors[i];
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 10px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('C'+(i+1), c.x, c.y);
+  });
+}
+
+function kmeansStep() {
+  if (kData.length === 0) initKmeans();
+  // Assign
+  kData.forEach((p,i) => {
+    let minD = Infinity, best = 0;
+    kCentroids.forEach((c,j) => {
+      const d = Math.sqrt((p.x-c.x)**2+(p.y-c.y)**2);
+      if (d < minD) { minD = d; best = j; }
+    });
+    kAssignments[i] = best;
+  });
+  // Update centroids
+  kCentroids.forEach((c,j) => {
+    const pts = kData.filter((_,i) => kAssignments[i] === j);
+    if (pts.length > 0) {
+      c.x = pts.reduce((s,p) => s+p.x, 0) / pts.length;
+      c.y = pts.reduce((s,p) => s+p.y, 0) / pts.length;
+    }
+  });
+  kStep++;
+  drawKmeans();
+}
+function kmeansReset() { kData.length=0; kAssignments.length=0; kStep=0; initKmeans(); }
+
+function drawDecisionBoundary() {
+  const canvas = document.getElementById('dbCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  // Points
+  const pts = [];
+  for(let i=0;i<25;i++) pts.push({x:20+Math.random()*150,y:20+Math.random()*160,c:0});
+  for(let i=0;i<25;i++) pts.push({x:230+Math.random()*150,y:20+Math.random()*160,c:1});
+  pts.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,5,0,Math.PI*2);
+    ctx.fillStyle = p.c === 0 ? '#185fa588' : '#993c1d88';
+    ctx.strokeStyle = p.c === 0 ? '#185fa5' : '#993c1d';
+    ctx.lineWidth = 1.5;
+    ctx.fill(); ctx.stroke();
+  });
+  // Decision boundary
+  ctx.beginPath();
+  ctx.moveTo(210, 0); ctx.lineTo(210, 200);
+  ctx.strokeStyle = '#534ab7';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([6,4]);
+  ctx.stroke(); ctx.setLineDash([]);
+  // Labels
+  ctx.font = '11px sans-serif';
+  ctx.fillStyle = '#185fa5';
+  ctx.fillText('Class A', 60, 185);
+  ctx.fillStyle = '#993c1d';
+  ctx.fillText('Class B', 270, 185);
+  ctx.fillStyle = '#534ab7';
+  ctx.fillText('Decision', 215, 100);
+  ctx.fillText('Boundary', 215, 114);
+}
+
+// --- INIT ---
+document.addEventListener('DOMContentLoaded', () => {
+  showPage('home');
+  document.getElementById('authModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+  document.getElementById('videoModal').addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('active');
+  });
+  animateProgressBars();
+  startGlossaryFilter();
+  renderRoadmap();
+  renderLeaderboard();
+  startCodePlayground();
+  setTimeout(() => { renderSort([]); updateGD(); }, 400);
+});
+
+// --- PROGRESS ANIMATION ---
+function animateProgressBars() {
+  document.querySelectorAll('.progress-fill, .unit-progress-fill').forEach(bar => {
+    const target = bar.style.width;
+    bar.style.width = '0%';
+    setTimeout(() => { bar.style.width = target; }, 300);
+  });
+}
+
+// --- GLOSSARY FILTER ---
+function startGlossaryFilter() {
+  const input = document.getElementById('glossarySearch');
+  if (!input) return;
+  input.addEventListener('input', () => {
+    const q = input.value.toLowerCase();
+    document.querySelectorAll('.glossary-item').forEach(item => {
+      item.style.display = item.textContent.toLowerCase().includes(q) ? '' : 'none';
+    });
+  });
+}
+
+// --- ROADMAP ---
+function renderRoadmap() {
+  const canvas = document.getElementById('roadmapCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const steps = [
+    {label:'Unit 1\nAI Basics', x:60, y:80, color:'#185fa5', done:true},
+    {label:'Unit 2\nMath', x:180, y:80, color:'#534ab7', done:true},
+    {label:'Unit 3\nData', x:300, y:80, color:'#0f6e56', done:false},
+    {label:'Unit 4\nML Algo', x:420, y:80, color:'#993c1d', done:false},
+    {label:'Unit 5\nDeep DL', x:540, y:80, color:'#854f0b', done:false},
+    {label:'Capstone\nProject', x:660, y:80, color:'#3b6d11', done:false},
+  ];
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  // Lines
+  for(let i=0;i<steps.length-1;i++) {
+    ctx.beginPath();
+    ctx.moveTo(steps[i].x+30,steps[i].y);
+    ctx.lineTo(steps[i+1].x-30,steps[i+1].y);
+    ctx.strokeStyle = steps[i].done && steps[i+1].done ? '#1d9e75' : '#cccccc44';
+    ctx.lineWidth = 3;
+    ctx.setLineDash(steps[i+1].done ? [] : [6,4]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  // Nodes
+  steps.forEach(s => {
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, 28, 0, Math.PI*2);
+    ctx.fillStyle = s.done ? s.color : (document.documentElement.getAttribute('data-theme')==='dark' ? '#2a2926' : '#f1efe8');
+    ctx.fill();
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    if(s.done) {
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('✓', s.x, s.y);
+    } else {
+      ctx.fillStyle = s.color;
+      ctx.font = 'bold 14px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('○', s.x, s.y);
+    }
+    const lines = s.label.split('\n');
+    ctx.font = '10px sans-serif';
+    ctx.fillStyle = document.documentElement.getAttribute('data-theme')==='dark' ? '#b8b4ae' : '#4a4845';
+    lines.forEach((l,i) => ctx.fillText(l, s.x, s.y+42+(i*13)));
+  });
+}
+
+// --- LEADERBOARD ---
+const leaderboardData = [
+  {rank:1, name:'Arjun Mehta', city:'Mumbai', xp:1840, badge:'🏆'},
+  {rank:2, name:'Sneha Nair', city:'Bengaluru', xp:1720, badge:'🥈'},
+  {rank:3, name:'Rahul Kumar', city:'Delhi', xp:1590, badge:'🥉'},
+  {rank:4, name:'Priya Rao', city:'Pune', xp:1350, badge:'⭐'},
+  {rank:5, name:'Vikram S.', city:'Chennai', xp:1290, badge:'⭐'},
+  {rank:6, name:'Ananya D.', city:'Hyderabad', xp:1180, badge:'⭐'},
+  {rank:7, name:'Ravi P.', city:'Kolkata', xp:1020, badge:'⭐'},
+  {rank:8, name:'Meena T.', city:'Ahmedabad', xp:890, badge:'⭐'},
+  {rank:9, name:'You', city:'—', xp:240, badge:'🎯'},
+];
+function renderLeaderboard() {
+  const el = document.getElementById('leaderboardList');
+  if (!el) return;
+  el.innerHTML = leaderboardData.map(p => `
+    <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--radius-sm);background:${p.name==='You'?'var(--accent-light)':'var(--surface2)'};margin-bottom:6px;border:${p.name==='You'?'1px solid var(--accent-mid)':'1px solid transparent'}">
+      <span style="font-family:var(--font-mono);font-size:12px;color:var(--text-3);width:20px;text-align:right">${p.rank}</span>
+      <span style="font-size:16px">${p.badge}</span>
+      <div style="flex:1">
+        <div style="font-size:14px;font-weight:${p.name==='You'?'700':'500'};color:${p.name==='You'?'var(--accent)':'var(--text)'}">${p.name}</div>
+        <div style="font-size:11px;color:var(--text-3)">${p.city}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--amber)">${p.xp.toLocaleString()}</div>
+        <div style="font-size:10px;color:var(--text-3)">XP</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// --- CODE PLAYGROUND ---
+const playgroundExamples = {
+  regression: `import numpy as np
+from sklearn.linear_model import LinearRegression
+
+# Sample house data
+area = np.array([[600],[800],[1000],[1200],[1500]])
+price = np.array([25,32,40,48,60])  # lakhs
+
+model = LinearRegression()
+model.fit(area, price)
+
+# Predict for 1100 sq ft
+pred = model.predict([[1100]])
+print(f"Predicted price: ₹{pred[0]:.1f} lakhs")
+# Output: Predicted price: ₹44.0 lakhs`,
+
+  clustering: `from sklearn.cluster import KMeans
+import numpy as np
+
+# Customer data: [spend, visits_per_month]
+customers = np.array([
+  [5000,2],[6000,3],[4500,1],
+  [50000,15],[48000,18],[52000,12],
+  [20000,8],[22000,9],[18000,7]
+])
+
+kmeans = KMeans(n_clusters=3, random_state=42)
+kmeans.fit(customers)
+labels = kmeans.labels_
+
+print("Segments:", labels)
+# [0,0,0, 1,1,1, 2,2,2]
+# Segment 0: Budget, Segment 1: Premium, Segment 2: Mid-tier`,
+
+  neuralnet: `import tensorflow as tf
+from tensorflow import keras
+
+# Build a simple neural network
+model = keras.Sequential([
+  keras.layers.Dense(64, activation='relu', input_shape=(10,)),
+  keras.layers.Dropout(0.2),
+  keras.layers.Dense(32, activation='relu'),
+  keras.layers.Dense(1, activation='sigmoid')
+])
+
+model.compile(
+  optimizer='adam',
+  loss='binary_crossentropy',
+  metrics=['accuracy']
+)
+
+# model.fit(X_train, y_train, epochs=50)
+print(model.summary())
+# Total params: 2,721`,
+
+  cleaning: `import pandas as pd
+import numpy as np
+
+# Load and clean data
+df = pd.read_csv('students.csv')
+print(f"Before: {df.shape}")  # (1000, 8)
+
+# Fix missing values
+df['score'].fillna(df['score'].median(), inplace=True)
+df['age'].fillna(df['age'].mean(), inplace=True)
+
+# Remove outliers (IQR method)
+Q1 = df['score'].quantile(0.25)
+Q3 = df['score'].quantile(0.75)
+IQR = Q3 - Q1
+df = df[(df['score'] >= Q1 - 1.5*IQR) & 
+        (df['score'] <= Q3 + 1.5*IQR)]
+
+print(f"After:  {df.shape}")   # (978, 8)
+print(df.describe())`
+};
+
+function startCodePlayground() {
+  const sel = document.getElementById('codeExample');
+  const box = document.getElementById('codeBlock');
+  if (!sel || !box) return;
+  sel.addEventListener('change', () => {
+    const code = playgroundExamples[sel.value];
+    box.textContent = code;
+  });
+  sel.dispatchEvent(new Event('change'));
+}
+
+function runCode() {
+  const sel = document.getElementById('codeExample');
+  const out = document.getElementById('codeOutput');
+  const outputs = {
+    regression: '⚙️ Running LinearRegression...\n✓ Model trained on 5 samples\n✓ Coefficients: [0.035]\n→ Predicted price: ₹44.0 lakhs\n\nR² Score: 0.998 (near perfect!)',
+    clustering: '⚙️ Running KMeans (k=3)...\n✓ Initialized centroids\n✓ Iteration 1: centroids updated\n✓ Converged in 4 iterations\n→ Segments: [0 0 0 1 1 1 2 2 2]\n\nCluster Centers:\n  Budget:    [5166, 2.0]\n  Premium:   [50000, 15.0]\n  Mid-tier:  [20000, 8.0]',
+    neuralnet: '⚙️ Building model...\nLayer 1: Dense(64, relu) — 704 params\nLayer 2: Dropout(0.2)\nLayer 3: Dense(32, relu) — 2,080 params\nLayer 4: Dense(1, sigmoid) — 33 params\n──────────────────────\nTotal params: 2,817\nTrainable: 2,817\n✓ Model compiled (Adam + BCE)',
+    cleaning: '⚙️ Loading students.csv...\nBefore: (1000, 8)\n✓ Filled 23 missing score values (median=67.4)\n✓ Filled 8 missing age values (mean=20.1)\n✓ Removed 22 outliers via IQR method\nAfter:  (978, 8)\n\n       score        age\ncount  978.0      978.0\nmean    67.2       20.1\nstd     12.4        1.8\nmin     38.0       17.0\nmax     98.0       25.0'
+  };
+  out.style.display = 'block';
+  out.textContent = '$ python script.py\n\n' + outputs[sel.value];
+  showNotification('▶ Code executed successfully!');
+}
+
+
+</script>
+</body>
+</html>
